@@ -36,14 +36,20 @@ const nextConfig = {
   async redirects() {
     return legacyRedirects;
   },
-  // The Oman rate card is the design's own paged HTML (public/rate-card),
-  // served as-is so the web page and the printed PDF stay identical.
+  // Serve the standalone rate card and presentation without the site's layout.
   async rewrites() {
-    return [{ source: "/prices-oman", destination: "/rate-card/index.html" }];
+    return [
+      { source: "/prices-oman", destination: "/rate-card/index.html" },
+      { source: "/deck", destination: "/deck/index.html" },
+    ];
   },
   // Baseline hardening; HSTS/TLS come from Vercel. No CSP: GTM/Pixel inject inline scripts.
   async headers() {
     return [
+      {
+        source: "/deck/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }],
+      },
       {
         source: "/:path*",
         headers: [
