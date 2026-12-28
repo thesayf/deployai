@@ -1176,7 +1176,7 @@ body.mapping #deck #method.slide{display:block;min-height:0;padding:0}
     </li>
     <li class="methodLine" data-frame="offer-opportunities" hidden>
       <h2>We look for opportunities</h2>
-      <p>What we look for</p>
+      <p data-frame="offer-look-for" hidden>What we look for</p>
       <ol class="offerItems" aria-live="polite">
         <li data-frame="offer-revenue"><strong>Grow revenue</strong><span> by spotting when customers are ready to reorder.</span></li>
         <li data-frame="offer-costs"><strong>Cut costs</strong><span> by flagging unused software licences.</span></li>
@@ -4207,6 +4207,7 @@ planButtons.forEach((button,i)=>button.onclick=()=>{
 
 const closePanel=$('#closePanel'),booking=$('#calendar');
 const closeFrames=$$('#closePanel [data-frame]');
+const offerSubheading=$('#offer [data-frame="offer-look-for"]');
 const offerLists=$$('#offer .offerItems').map(list=>[...list.children]);
 const sequences=slides.map(slide=>[...slide.querySelectorAll('[data-frame]')]);
 let frameIndex=0;
@@ -4291,6 +4292,7 @@ function showWalkthrough(slide,index,transition){
  points.hidden=cover;
  revealLines(lines,count);
  if(slide.id==='offer'){
+  offerSubheading.hidden=index<sequences[current].indexOf(offerSubheading);
   for(const items of offerLists)revealLines(items,items.indexOf(frame)+1);
  }
  if(!moving)return;
@@ -4343,6 +4345,7 @@ function progress(){
  const nextCue=method&&methodFrames[methodIndex+1],prevCue=method&&methodFrames[methodIndex-1];
  const walkthrough=walkthroughs.get(slides[current]),closing=closeFrames.indexOf(frames[frameIndex]);
  const stepLabel=frame=>{
+  if(frame===offerSubheading)return frame.textContent;
   // Only borrow the parent heading when it has no reveal of its own.
   if(frame?.matches('.methodLine:not([data-frame]) > .offerItems > :first-child'))return frame.closest('.methodLine').querySelector('h2').textContent;
   return frame?.querySelector('h2, strong')?.textContent;
