@@ -226,6 +226,7 @@ main{grid-template-rows:minmax(min-content,1fr);overflow-x:hidden;scrollbar-widt
 #offer .methodLine:after{display:none}
 #offer .methodLine :is(p,.offerItems){color:var(--muted);text-wrap:pretty}
 #offer .offerItems{list-style:decimal outside;padding-left:1.22em}
+#offer .offerItems:has(> li:first-child[hidden]){display:none}
 #offer .offerItems li{margin-top:.58em;padding-left:.22em}
 #offer .offerItems li::before{content:none}
 #offer .offerItems li::marker{color:#63718a;font-size:.88em;font-weight:550;font-variant-numeric:tabular-nums}
@@ -1173,11 +1174,10 @@ body.mapping #deck #method.slide{display:block;min-height:0;padding:0}
       <h2>A one-hour kick-off with you</h2>
       <p>You tell us about your goals and put us in touch with the people who know the work best.</p>
     </li>
-    <li class="methodLine" hidden>
-      <h2>We look for opportunities</h2>
-      <p>We audit your workflows and records to find where AI could help.</p>
+    <li class="methodLine" data-frame="offer-opportunities" hidden>
+      <h2>What we look for</h2>
       <ol class="offerItems" aria-live="polite">
-        <li data-frame="offer-opportunities"><strong>Grow revenue</strong><span> by spotting when customers are ready to reorder.</span></li>
+        <li data-frame="offer-revenue"><strong>Grow revenue</strong><span> by spotting when customers are ready to reorder.</span></li>
         <li data-frame="offer-costs"><strong>Cut costs</strong><span> by flagging unused software licences.</span></li>
         <li data-frame="offer-sales"><strong>Recover missed sales</strong><span> by following up on unanswered quotes.</span></li>
         <li data-frame="offer-productivity"><strong>Boost productivity</strong><span> by automating order entry.</span></li>
@@ -4280,7 +4280,8 @@ function showWalkthrough(slide,index,transition){
  const cover=index===0,shift=moving&&cover!==(frameIndex===0);
  // Each offer list reveals one item at a time within its parent step.
  const count=lines.indexOf(frame.closest('.methodLine'))+1;
- const sameStep=frame.parentElement.matches('.offerItems')&&frame.parentElement===sequences[current][frameIndex]?.parentElement;
+ const sameStep=frame.parentElement.matches('.offerItems')&&
+                frame.closest('.methodLine')===sequences[current][frameIndex]?.closest('.methodLine');
  const prior=moving?lines.filter(el=>!el.hidden).map(el=>el.getBoundingClientRect()):[];
  const before=shift?words.map(el=>el.getBoundingClientRect()):[];
  for(const el of [...words,subtitle,...lines])el?.getAnimations().forEach(a=>a.cancel());
@@ -4341,7 +4342,8 @@ function progress(){
  const nextCue=method&&methodFrames[methodIndex+1],prevCue=method&&methodFrames[methodIndex-1];
  const walkthrough=walkthroughs.get(slides[current]),closing=closeFrames.indexOf(frames[frameIndex]);
  const stepLabel=frame=>{
-  if(frame?.matches('.offerItems > :first-child'))return frame.closest('.methodLine').querySelector('h2').textContent;
+  // Only borrow the parent heading when it has no reveal of its own.
+  if(frame?.matches('.methodLine:not([data-frame]) > .offerItems > :first-child'))return frame.closest('.methodLine').querySelector('h2').textContent;
   return frame?.querySelector('h2, strong')?.textContent;
  };
  const finished=closing===closeFrames.length-1;
@@ -4408,7 +4410,6 @@ function openRoute(){
  if(k.startsWith('plan-'))return go(3);
  if(k==='offer-value')return go(1,sequences[1].length-1);
  if(k==='offer-guarantee'||k==='guarantee-decision')return go(2);
- if(k==='offer-revenue')return go(1,sequences[1].indexOf(offerLists[0][0]));
  for(const [i,frames] of sequences.entries()){
   const index=frames.findIndex(frame=>frame.dataset.frame===k);
   if(index>=0)return go(i,index);
