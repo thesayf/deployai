@@ -550,7 +550,7 @@ main{grid-template-rows:minmax(min-content,1fr);overflow-x:hidden;scrollbar-widt
 #reportNotes{grid-area:1 / 1 / 2 / -1;position:relative;display:grid;align-items:center;pointer-events:none}
 #reportNotes p{color:var(--blue);font:italic 500 min(2.15vw,3.9svh,42px)/1.3 Lora,Georgia,serif;letter-spacing:-.025em;
  text-align:right;animation:inkNote .35s ease-out both}
-#reportNotes span{display:inline-block;transform:rotate(-1.5deg);margin-right:1%}
+#reportNotes p span{display:inline-block;transform:rotate(-1.5deg);margin-right:1%}
 #reportNotes [data-frame="report-costs"] span{margin-right:17%}
 #reportNotes [data-frame="report-launch"] span{margin-right:15%}
 #reportNotes svg{position:absolute;left:0;top:calc(50% + .69em);width:100%;height:min(4vw,5.2svh,72px);overflow:visible;
@@ -638,7 +638,7 @@ main{grid-template-rows:minmax(min-content,1fr);overflow-x:hidden;scrollbar-widt
 #oak-plan .board .space{stroke:var(--paper);stroke-width:13}
 #oak-plan .symbol{fill:none;stroke:var(--ink);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 #oak-plan .wash{fill:#ffdf83}
-#oak-plan :is(.sr-only,.announce){clip-path:inset(50%);width:1px;height:1px;overflow:hidden;position:absolute;white-space:nowrap}
+#reportNotes .sr-only,#oak-plan :is(.sr-only,.announce){clip-path:inset(50%);width:1px;height:1px;overflow:hidden;position:absolute;white-space:nowrap}
 #oak-plan{--blue-ink:#125dff;--twin-paper:#f1f6ff;--node-line:color-mix(in srgb,var(--cobalt) 64%,var(--paper))}
 #oak-plan .stage{position:relative;overflow:hidden}
 #oak-plan .caption{font-weight:380;letter-spacing:-.057em}
@@ -871,6 +871,7 @@ body.mapping #deck #method.slide{display:block;min-height:0;padding:0}
     <figcaption id="reportBasis">Illustrative figures cover 12 months from launch and exclude the audit fee.</figcaption>
   </figure>
   <div id="reportNotes" aria-live="polite" aria-atomic="true" hidden>
+    <span class="sr-only" id="reportSubject"></span>
     <p data-frame="report-costs" data-cue="Setup and monthly costs" hidden><span>£1,650 in first-year costs</span>
       <svg viewBox="0 0 1000 50" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M564 5 C521 0 445 1 422 45"/><path pathLength="1" d="M426 23 L421 46 L435 41"/></svg>
     </p>
@@ -2646,6 +2647,7 @@ function annotateReport(frames,index){
  const reportVisible=index>0;
  planSlide.classList.toggle('showReport',reportVisible);
  planMeta.hidden=reportNotes.hidden=frames[1].hidden=!reportVisible;
+ const highlighted=[];
  let delay=.28;
  for(const mark of reportMarks){
   const at=frames.findIndex(frame=>frame.dataset.frame===mark.dataset.ink);
@@ -2653,11 +2655,17 @@ function annotateReport(frames,index){
   const active=at>=0&&(underline?index>=at:index===at);
   mark.classList.toggle('currentInk',active);
   mark.classList.toggle('previousInk',at>=0&&!active&&at<index);
+  if(active){
+   const label=mark.closest('td')?.dataset.label;
+   highlighted.push(label?label+' '+mark.textContent:mark.textContent);
+  }
   if(active&&!underline){
    mark.style.setProperty('--delay',delay+'s');
    delay+=.35;
   }
  }
+ // Give the spoken note the same row and cell context as the ink.
+ $('#reportSubject').textContent=highlighted.length?highlighted.join('. ')+'. ':'';
 }
 planSlide.addEventListener('click',()=>{
  if(current===3&&frameIndex===0&&window.getSelection().isCollapsed)advance(1)
