@@ -523,524 +523,98 @@ main{grid-template-rows:minmax(min-content,1fr);overflow-x:hidden;scrollbar-widt
 
 
 
-/* One heading moves between the introduction and the report. */
+/* Slide 4: one sample table, annotated in place as the presenter advances. */
 #deck #control.slide{padding:0;gap:clamp(20px,4.5svh,54px);justify-content:center;isolation:isolate}
 #deck #control:not(.showReport){cursor:pointer}
-.planHead,.planMeta,.sampleCaption{display:flex;align-items:center;gap:1.35em}
-.planHead{justify-content:center}
+.planHead{display:flex;align-items:center;justify-content:center;gap:1.35em}
 #deck #control #planHeading{flex:none;width:max-content;white-space:nowrap;line-height:1.05;
  font-size:min(11.35vw,19svh,228px);letter-spacing:-.055em;transform-origin:top left;position:relative;z-index:1}
 #planSubtitle,#methodSubtitle,#effortSubtitle{text-align:center;font-size:clamp(17px,min(2.4vw,4.45svh),49px);letter-spacing:-.022em;line-height:1.25;text-wrap:balance}
-#deck #control.showReport{justify-content:flex-start;padding-top:clamp(6px,2.5svh,38px);gap:clamp(14px,3.6svh,56px)}
-#deck #control.showReport #planHeading{font-size:clamp(32px,min(4.2vw,6.9svh),84px)}
-.showReport .planHead{justify-content:flex-start}
-.planMeta{font-size:var(--sub);flex:1;justify-content:space-between}
-.sampleCaption{gap:.85em;color:var(--muted)}
-#matchCount{border-left:1px solid var(--rule);padding-left:.85em;font-variant-numeric:tabular-nums}
-#showContents{align-self:center;white-space:nowrap;font-size:1em}
-#showContents svg{transition:transform .2s}
-#showContents:hover svg{transform:translateX(.2em)}
-#deck.present.rest:has(#control:not([hidden],.showReport)) .mark:not(:focus){opacity:0;pointer-events:none}
-#fullReport{min-width:0;width:100%;font-size:clamp(14px,min(1.19vw,2.18svh),22px);letter-spacing:-.016em;line-height:1.34;--muted:#536078;--rule:#dce2ed}
-#fullReport svg{stroke-linecap:round;stroke-linejoin:round}
-#reportFilters,.fullCell,.reportTop,.reportNav,.reportCrumb{display:flex;align-items:center}
-.reportTop{justify-content:space-between;gap:1em}
-.reportGlyph svg{stroke:currentColor;fill:none;stroke-linejoin:round;stroke-linecap:round;stroke-width:1.7}
-.switcher{display:inline-flex;align-self:flex-start;padding:3px;border-radius:2em;background:#f0f3f9;gap:.08em;font-size:.81em}
-.switcher button{font-weight:600;border-radius:2em;padding:.56em 1.03em;color:#52596b;white-space:nowrap}
-.switcher button[aria-pressed=true]{color:#fff;background:var(--blue)}
-.reportGlyph{display:grid;place-items:center;flex:none;height:2.15em;width:2.15em;background:#eff5ff;border-radius:.56em;color:var(--brand)}
-.reportGlyph svg{height:1.15em;width:1.15em}
-.reportDialog{--ink:#09090b;--brand:var(--blue);--muted:#454d60;--rule:#d9dfeb;--bg:white;
- border:none;background:#fff;color:var(--ink);width:min(92vw,61em);max-width:96vw;max-height:92dvh;
- padding:clamp(24px,min(3.1vw,4svh),54px);border-radius:20px;overscroll-behavior:contain;
- box-shadow:0 25px 95px #000a2538;font-size:clamp(16px,min(1.38vw,2.34svh),25px);line-height:1.4;letter-spacing:-.012em}
-.reportDialog::backdrop{background:#000a259c;backdrop-filter:blur(6px);animation:reportShade .25s both}
-.reportDialog h2{font-size:2.6em;font-weight:380;letter-spacing:-.05em;line-height:1.05}
-.reportDialog .icon{width:2.3em;height:2.3em}
-.reportDialog .icon svg{width:1.06em;height:1.06em}
-.reportNav{gap:.72em}
-.reportNav span{font-size:.84em;color:var(--muted);font-variant-numeric:tabular-nums}
-#detailClose{margin-left:.5em;background:#f1f4fa;border-color:transparent;color:var(--navy)}
-#detailClose:hover{background:var(--navy);color:white}
-.reportCrumb{gap:.72em;color:var(--blue);font-size:.9em;font-weight:650}
-.reportCrumb span{color:#abb5ca;font-weight:400}
-.reportCrumb b{color:var(--muted);font-weight:500}
-.detailIn{animation:detailReveal .26s ease-out both}
-.reportDialog dt{font-size:.84em;color:#535f74}
-.reportDialog dd{font-weight:650;color:var(--navy);font-size:1.08em;letter-spacing:-.02em;margin-top:.18em}
-.ledger>div{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid #e3e7ee;padding:.34em 0}
-.ledger dd,.ledger dt{font-size:.92em;margin:0}
-.ledger>div:last-child{border-top:1px solid #828da5}
-.ledger>div:last-child :is(dd,dt){color:var(--blue);font-weight:650}
-
-.profitStroke{stroke-dasharray:1;animation:profitDraw .8s .15s ease-out both}
-@keyframes profitDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-@keyframes reportShade{from{opacity:0}to{opacity:1}}
-@keyframes detailReveal{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
-#planList{list-style:none;padding:0;min-width:0}
-#planList li{padding:0;border-bottom:1px solid var(--rule)}
-#planList li:first-child{border-top:1px solid var(--rule)}
-#planList li:before{content:none}
-#planList li>button{
- display:grid;grid-template-columns:var(--num) 1fr;gap:0;justify-items:start;width:100%;min-height:var(--item);
- font-size:clamp(17px,min(2.01vw,3.26svh),38px);font-weight:500;line-height:1.15;
- letter-spacing:-.026em;color:#646875;transition:color .24s
-}
-#planList li>button span{font-size:.65em;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:0;color:#777e8a}
-#planList li>button[aria-expanded=true]{color:var(--brand);font-weight:650}
-#planList li>button[aria-expanded=true] span{color:var(--brand)}
-#planList li>button[aria-expanded=false]:is(:hover,:focus-visible){color:var(--ink)}
-#planList li:after{content:'';position:absolute;bottom:-1px;left:0;width:100%;height:2px;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .32s ease}
-#planList li:has(>button[aria-expanded=true]):after{transform:scaleX(1)}
-.planDetail{display:grid;grid-template-rows:1fr;transition:grid-template-rows .32s cubic-bezier(.22,.7,.3,1),opacity .22s .09s}
-.planDetail[inert]{grid-template-rows:0fr;opacity:0;transition-delay:0s}
-.planDetail>div{min-height:0;overflow:hidden}
-.planDetail p{margin-left:var(--num);max-width:39em;min-height:3.5em;padding:0 .2em .85em 0;font-size:var(--detail);line-height:1.32;letter-spacing:-.012em}
-#planContents{--num:2.35em;--item:2.55em;--detail:.99em;width:min(92vw,44em)}
-#planContents h2{font-size:1.78em}
-#planContents #planList{list-style:none;padding:0;margin:1.1em 0 0}
-#planContents li{position:relative}
-#planContents #planList li>button{font-size:1.04em}
-#planList li>button:focus-visible{outline-offset:-2px}
+#deck #control.showReport{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;
+ align-content:center;gap:clamp(16px,5svh,72px) 1em}
+#deck #control.showReport #planHeading{font-size:min(4.2vw,7.2svh,84px)}
+.showReport .planHead{grid-column:1;grid-row:1;justify-content:flex-start;gap:1em}
+.planMeta{font-size:var(--sub);color:#56617a;padding-left:1.2em;border-left:1px solid #c8cfdc}
+#deck.present.rest:has(#control:not([hidden])) .mark:not(:focus){opacity:0;pointer-events:none}
+#fullReport{grid-column:1/-1;grid-row:2;min-width:0;font-size:clamp(13px,min(1.4vw,2.55svh),27px);
+ letter-spacing:-.016em;line-height:1.28;--muted:#536078;--rule:#dce2ed}
+#fullTable{border-collapse:separate;border-spacing:0;width:100%;table-layout:fixed;text-align:center;font-variant-numeric:tabular-nums}
+#fullTable :is(td,th){padding:0;border-bottom:1px solid var(--rule)}
+#fullTable thead th{padding-bottom:.94em;font-size:.86em;line-height:1.18;color:var(--muted);font-weight:570;border-color:#acb9cd}
+#fullTable th:first-child{width:23%;text-align:left}
+#fullTable tbody th{height:clamp(3.5em,8.35svh,5.6em);font-weight:635;line-height:1.24}
+#fullTable small{display:block;margin-top:.35em;font-size:.79em;font-weight:430;color:var(--muted)}
+#fullTable td{font-weight:490;white-space:nowrap}
+#fullTable td:nth-child(5){font-weight:680}
+#fullReport figcaption{margin-top:1.3em;font-size:max(11px,.8em);color:var(--muted)}
+#reportNotes{grid-area:1 / 1 / 2 / -1;position:relative;display:grid;align-items:center;pointer-events:none}
+#reportNotes p{color:var(--blue);font:italic 500 min(2.15vw,3.9svh,42px)/1.3 Lora,Georgia,serif;letter-spacing:-.025em;
+ text-align:right;animation:inkNote .35s ease-out both}
+#reportNotes span{display:inline-block;transform:rotate(-1.5deg);margin-right:1%}
+#reportNotes [data-frame="report-costs"] span{margin-right:17%}
+#reportNotes [data-frame="report-launch"] span{margin-right:15%}
+#reportNotes svg{position:absolute;left:0;top:calc(50% + .69em);width:100%;height:min(4vw,5.2svh,72px);overflow:visible;
+ fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:clamp(1.5px,.16vw,3px)}
+#reportNotes path{vector-effect:non-scaling-stroke;animation:penLine .38s ease-in-out .07s backwards}
+#reportNotes path+path{animation-duration:.15s;animation-delay:.4s}
+@keyframes inkNote{from{opacity:0}}
+#fullTable [data-ink]{display:inline-block;position:relative}
+#fullTable .inkStroke{position:absolute;pointer-events:none;overflow:visible;fill:none;stroke:var(--blue);
+ stroke-width:clamp(1.8px,.21vw,4px);stroke-linecap:round;stroke-linejoin:round;
+ left:-.73em;top:-.56em;width:calc(100% + 1.46em);height:calc(100% + 1.12em);opacity:0;transition:opacity .28s}
+#fullTable .inkStroke path{vector-effect:non-scaling-stroke}
+#fullTable th .inkStroke{width:103%;height:.38em;left:-1%;top:92%}
+#fullTable .previousInk .inkStroke{opacity:.23}
+#fullTable .currentInk .inkStroke{opacity:1;transition:none}
+#fullTable .currentInk path{animation:penLine .65s cubic-bezier(.36,.07,.22,.93) var(--delay,0s) backwards}
+#fullTable th .currentInk path{animation:inkUnderline .4s ease-out backwards}
+@keyframes penLine{from{stroke-dasharray:1 1;stroke-dashoffset:1}to{stroke-dasharray:1 1;stroke-dashoffset:0}}
+@keyframes inkUnderline{from{transform:scaleX(0)}}
 @media(max-width:1050px){
- .reportGlyph{width:1.94em;height:1.94em}
- .reportDialog{width:94vw}
-}
-@media(max-width:600px){
- .switcher button{padding:.64em .8em}
- .reportDialog{padding:20px;border-radius:15px;font-size:15px}
- .reportDialog h2{font-size:2em}
- .reportCrumb b,.reportCrumb span{display:none}
- .reportNav{gap:.48em}
-
- #planContents{--num:1.84em;--item:2.94em}
- #planContents h2{font-size:1.45em}
-}
-@media(max-width:360px){
- .reportDialog{padding:15px}
- .reportNav span{display:none}
-}
-@media(max-height:570px) and (orientation:landscape) and (min-width:561px){
- .reportDialog{padding:18px;font-size:14px}
- .reportDialog h2{font-size:2em}
-}
-#fullReport :focus-visible,#measureDialog :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-#fullReport .fullScroll :focus-visible{outline-offset:-2px;border-radius:.3em}
-#reportFilters{gap:.62em;flex-wrap:wrap;font-size:.91em;margin-bottom:clamp(1.35em,3.3svh,3.1em)}
-#reportFilters :is(button,select){display:inline-flex;align-items:center;gap:.5em;font:inherit;font-weight:550;
-  color:#2a3450;background:white;border:1px solid #d2d9e6;border-radius:2em;padding:.55em 1.05em;line-height:1.1;min-height:2.68em;cursor:pointer}
-#reportFilters select{appearance:none;padding-right:2.35em;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3 6 5 5 5-5' fill='none' stroke='%2336435a' stroke-width='1.7'/%3E%3C/svg%3E");background-repeat:no-repeat;background-size:.93em;background-position:calc(100% - .9em) 50%}
-#reportFilters :is(button,select):hover{border-color:#709ef6;color:#064bc7}
-#reportFilters button[aria-pressed=true],#reportFilters select.applied{background-color:#edf4ff;color:#064dcf;border-color:#6799ff}
-#reportFilters #resetReport{border:none;color:var(--blue);margin-left:auto;padding:0 .1em;font-weight:650}
-#reportFilters #resetReport:disabled{color:#737e93;cursor:default}
-.fullScroll{overflow:auto;overscroll-behavior-x:contain;scrollbar-width:thin;isolation:isolate}
-#fullTable{border-collapse:separate;border-spacing:0;width:100%;min-width:825px;table-layout:fixed;text-align:right;
- font-variant-numeric:tabular-nums;line-height:1.18}
-#fullTable th,#fullTable td{padding:0;border-bottom:1px solid var(--rule)}
-#fullTable thead th{vertical-align:bottom;font-size:.87em;color:#4e5971;font-weight:580;border-bottom:1px solid #bcc7d9}
-#fullTable th:first-child{text-align:left;width:24%;background:white;position:sticky;left:0;z-index:1}
-#fullTable th:nth-child(6){width:8%}
-#fullTable th:nth-child(7){width:9.2%}
-#fullTable th:nth-child(9){width:9%}
-.fullCell{justify-content:flex-end;gap:.24em;padding-left:.62em;padding-bottom:.85em;align-items:center}
-#fullTable th:first-child .fullCell{justify-content:flex-start;padding-left:0}
-#fullTable .sortFull{font-weight:inherit;gap:.18em;line-height:1.14;text-align:right;min-height:2.48em;padding-left:.1em}
-#fullTable .sortFull svg{width:.87em;height:.87em;stroke-width:1.8;opacity:.65}
-#fullTable th:not([aria-sort=none]) .sortFull{color:var(--blue);font-weight:660}
-#fullTable th:not([aria-sort=none]) .sortFull svg{opacity:1}
-#fullTable .explainColumn{color:#7987a0;min-width:1.38em;min-height:2.52em}
-#fullTable .explainColumn:hover{color:var(--blue)}
-#fullTable .explainColumn svg{width:1.24em;height:1.24em}
-#fullTable tbody tr{--row:white}
-#fullTable tbody tr:is(:hover,:focus-within){--row:#f7faff}
-#fullTable tbody :is(td,th){background:var(--row);transition:background .16s}
-#fullTable tbody button{width:100%;justify-content:flex-end;font-size:1.01em;font-weight:520;line-height:1.2}
-#fullTable tbody th button{justify-content:flex-start;font-weight:620;letter-spacing:-.02em}
-#fullTable tbody small{display:block;color:var(--muted);font-size:.77em;margin-top:.31em;font-weight:450;letter-spacing:0}
-#fullTable tbody td:nth-child(5) button{font-weight:665}
-#fullTable tbody :is(td,th) button:hover{color:var(--blue)}
-#fullTable tbody td button:hover span{text-decoration:underline;text-underline-offset:.28em;text-decoration-thickness:1px}
-#fullTable .reportGlyph{width:2.1em;height:2.1em}
-#noMatches{text-align:center;padding:3em .6em}
-#noMatches p{color:var(--ink);font-size:1.2em}
-#noMatches button{margin-top:.6em}
-.fullNotes{margin-top:1.28em;font-size:.83em;color:var(--muted);line-height:1.5}
-.fullNotes p{color:inherit}
-#filterNote{margin-top:.34em}
-#measureDialog{width:min(94vw,39em);font-size:clamp(15px,min(1.35vw,2.47svh),23px);padding:clamp(22px,3vw,54px)}
-#measureDialog .reportCrumb b,#measureDialog .reportCrumb span{display:inline}
-#measureDialog h2{font-size:2.1em;margin:.54em 0 .34em;letter-spacing:-.04em}
-#measureBody p{color:#404b63}
-.measureMath{background:#f2f6ff;border-radius:.95em;margin:1.22em 0;padding:1.1em 1.23em}
-.measureMath h3{font-size:.96em;letter-spacing:-.01em;color:#233d6d;font-weight:620}
-.measureMath .ledger{margin-top:.63em}
-.measureMath .ledger>div{gap:1em;line-height:1.35;padding:.5em 0}
-.measureMath .ledger dd{text-align:right}
-.measureMath .ledger>div:last-child{border-color:#b6c9e8}
-.measureMath .ledger>div:last-child dd{font-size:1.23em}
-#measureBody .metricEvidence{font-size:.87em;color:#4c5d77}
-#measureBody .metricEvidence+p{margin-top:.7em}
-#measureBody .textLink{margin-top:1.16em;font-size:.93em}
-
-.measureMath .ledger dd{flex:none;max-width:44%}
-.measureMath .ledger div:only-child dt{color:#475776;font-weight:450}
-#measureDialog .measureMath .ledger div:only-child{border-top-color:#dce4f3}
-#fullTable .sortFull span{text-wrap:balance}
-#fullReport .fullScroll{scroll-padding-left:clamp(128px,32vw,176px)}
-@media(max-width:1260px){
- #fullTable .sortFull{gap:.05em}
- #fullTable .fullCell{gap:0}
- #fullTable tbody button{font-size:1em}
- #fullTable tbody .fullName{font-size:.95em;gap:.58em}
-}
-@media(max-width:960px){
- #fullTable .reportGlyph{display:none}
- #fullTable th:first-child{width:20%}
- #fullTable tbody button{min-height:3.85em}
- #fullTable tbody .fullName{font-size:1em}
- #fullTable tbody td{font-size:.98em}
- #reportFilters{gap:.47em}
- #reportFilters :is(button,select){padding-left:.78em}
- #reportFilters button{padding-right:.78em}
+ #deck:has(#control.showReport:not([hidden])){--pad:2.6vw}
+ #fullReport{font-size:clamp(12px,1.55vw,16px)}
+ #fullTable th:first-child{width:21%}
+ #fullTable .inkStroke{left:-.59em;width:calc(100% + 1.18em)}
 }
 @media(max-width:880px){
- #fullTable{min-width:940px}
- #fullTable th:first-child{box-shadow:5px 0 8px -6px #3f61914a;width:clamp(128px,32vw,176px);padding-right:.65em}
- #fullTable tbody .fullName{font-size:.96em}
- #fullTable th:nth-child(6){width:72px}
- #fullTable th:nth-child(7),#fullTable th:nth-child(9){width:85px}
- #fullTable th:nth-child(8){width:100px}
- .fullNotes{font-size:.91em}
- #reportFilters #resetReport{margin-left:0;padding-inline:.4em}
-}
-@media(max-width:660px){
- #reportFilters{display:grid;grid-template-columns:1fr 1fr 1fr;font-size:.9em}
- #reportFilters select{min-width:0;width:100%;padding-left:.7em;padding-right:1.36em;background-position:calc(100% - .55em) 50%}
- #reportFilters button{font-size:1em;padding:.5em .3em}
- #fullTable tbody button{min-height:4.6em}
- #fullTable tbody .fullName{font-size:.92em}
- #fullTable small{font-size:.85em}
- #fullTable thead th{font-size:.92em}
- #measureDialog h2{font-size:1.87em}
-}
-@media(max-width:510px){
- #reportFilters{grid-template-columns:repeat(2,minmax(0,1fr));gap:.58em}
- #reportFilters select{padding-left:1.1em;background-position:calc(100% - .97em) 50%}
-}
-#fullTable tbody button{min-height:clamp(3.5em,8.1svh,6.3em)}
-.fullNotes p{display:inline}
-@media(min-width:881px){
- #reportFilters{margin-bottom:2.1svh}
- .fullNotes{margin-top:.92em}
- #deck #control.showReport{padding-top:1.9svh;gap:3.1svh}
-}
-#filterNote:before{content:" · ";white-space:pre}
-@media(min-width:881px) and (max-width:1030px){
- #fullTable th:first-child{width:19.3%}
- #fullTable .reportGlyph{display:none}
- #fullTable th:nth-child(7){width:9.8%}
-}
-@media(min-width:881px) and (max-width:960px){
- #deck:has(#control:not([hidden])){--pad:2.45vw}
-}
-@media(max-width:880px){
- .fullNotes:before{content:"Scroll sideways for all measures.";display:block;color:var(--blue);font-weight:620;margin-bottom:.28em}
- #deck #control.showReport{gap:2.6svh}
  #deck #control #planHeading{font-size:min(12.6vw,18.4svh)}
  #planSubtitle,#methodSubtitle,#effortSubtitle{font-size:clamp(17px,4.8vw,29px)}
- .planMeta,.planHead{gap:1em}
-}
-@media(max-width:740px){
- #deck #control.showReport #planHeading{font-size:clamp(25px,6.5vw,39px)}
- .showReport .planHead{position:relative;padding-bottom:1.65em;justify-content:space-between;gap:.4em}
- .planMeta{flex:none;font-size:clamp(12px,3.25vw,16px)}
- .sampleCaption{position:absolute;bottom:0;left:0}
- #showContents{gap:.25em}
- .fullNotes p{display:block}
- #filterNote:before{content:none}
-}
-@media(max-width:880px) and (min-width:520px){
- #reportFilters{margin-bottom:1em}
- #fullTable .fullCell{padding-bottom:.46em}
- .fullNotes{margin-top:.75em}
- #deck #control.showReport{padding-top:1svh;gap:1.7svh}
-}
-@media(max-width:880px) and (min-width:511px) and (max-height:660px){
- #fullTable tbody button{min-height:3.55em}
- #reportFilters{font-size:12px;gap:.4em}
- #reportFilters :is(button,select){min-height:2.42em}
- #measureTip{display:none}
- #deck #control.showReport #planHeading{font-size:30px}
-}
-@media(max-width:510px){
- #deck #control.showReport{padding-top:1.2svh;gap:2svh}
- #deck #control.showReport #planHeading{font-size:8.1vw}
- #deck #control #planHeading{font-size:12.35vw}
- #planSubtitle,#methodSubtitle,#effortSubtitle{max-width:16em;align-self:center}
- #fullTable tbody button{min-height:3.94em}
- #reportFilters{margin-bottom:1.12em}
-}
-@media(max-width:510px) and (max-height:775px){
- #measureTip{display:none}
- #fullTable tbody button{min-height:3.55em}
- #fullTable .fullCell{padding-bottom:.48em}
- #reportFilters,.fullNotes{margin-block:.24em}
- #reportFilters{font-size:12px}
-}
-@media(max-width:370px){
- #deck #control.showReport #planHeading{font-size:7.65vw}
- .planMeta{font-size:11.5px}
-}
-@media(min-width:741px) and (max-height:680px){
- #deck #control.showReport{padding-top:1svh;gap:2.25svh}
- #reportFilters{margin-bottom:1.65svh}
- #fullTable tbody button{min-height:clamp(3.42em,8.05svh,4.5em)}
- #fullTable .fullCell{padding-bottom:.5em}
- .fullNotes{margin-top:.65em}
 }
 @media(max-height:570px) and (orientation:landscape){
  #deck:has(#control:not([hidden])){--bar:clamp(42px,13svh,62px);--foot:clamp(42px,13svh,62px)}
- #deck #control.showReport{padding-top:.75svh;gap:1.6svh}
- #fullReport{font-size:13px}
- #reportFilters{margin-bottom:.75em}
- #fullTable tbody button{min-height:3.6em}
+ #deck #control.showReport{row-gap:2.25svh}
+ #reportNotes svg{display:none}
+ #fullReport{font-size:clamp(11px,min(1.4vw,3svh),15px)}
+ #fullTable tbody th{height:3.15em}
+ #fullTable thead th{padding-bottom:.5em}
+ #fullTable small{margin-top:.16em}
+ #fullReport figcaption{margin-top:.7em}
  #planSubtitle,#methodSubtitle,#effortSubtitle{font-size:clamp(15px,3.6svh,24px)}
- .planMeta{font-size:12px}
 }
-@media(prefers-reduced-motion:reduce){.reportDialog::backdrop{animation:none}}
-/* Slide 4 · keep the report navigation visible while exploring a case. */
-#reportDetail{
- --inset:clamp(22px,2.65vw,55px);--tone:#53637c;--mist:#f2f6ff;--space:clamp(16px,2.8svh,34px);
- width:min(94vw,75em);height:min(93dvh,43.2em);max-height:96dvh;padding:0;overflow:hidden;
- font-size:clamp(15px,min(1.28vw,2.15svh),24px);line-height:1.4;letter-spacing:-.012em
+@media(max-width:740px){
+ #deck #control.showReport{grid-template-columns:1fr;grid-template-rows:auto auto auto;align-content:start;row-gap:.65em;padding-block:1svh}
+ #deck #control.showReport #planHeading{font-size:min(8.05vw,44px)}
+ .showReport .planHead{justify-content:space-between;gap:.25em}
+ .planMeta{border:0;padding:0}
+ #reportNotes{grid-area:2 / 1;justify-self:start;min-height:1.38em;font-size:min(4.9vw,26px)}
+ #reportNotes p{font-size:inherit;text-align:left}
+ #reportNotes [data-frame] span{margin:0}
+ #reportNotes svg{display:none}
+ #fullReport{grid-row:3;font-size:clamp(13px,3.6vw,16px)}
+ #fullTable,#fullTable tbody{display:block}
+ #fullTable thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ #fullTable tbody tr{display:grid;grid-template-columns:repeat(4,1fr);gap:1.15em 0;border-top:1px solid #cbd4e4;padding:.95em 0 1.25em}
+ #fullTable tbody :is(th,td){border:0}
+ #fullTable tbody th:first-child{grid-column:1/-1;width:100%;display:flex;align-items:center;justify-content:space-between;height:auto;font-size:1.15em}
+ #fullTable small{margin:0}
+ #fullTable td{display:flex;flex-direction:column;align-items:center}
+ #fullTable td::before{content:attr(data-label);color:var(--muted);font-weight:450;font-size:.8em;margin-bottom:.45em}
+ #fullReport figcaption{border-top:1px solid #cbd4e4;margin-top:0;padding-top:.8em}
 }
-#reportDetail[open]{display:flex;flex-direction:column}
-#reportDetail :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-#reportDetail #detailTitle:focus{outline:none}
-#reportDetail .reportTop{padding:1.06em var(--inset) 0}
-#reportDetail .reportNav{gap:.6em}
-#reportDetail .reportCrumb{gap:.75em}
-#reportDetail .reportGlyph{color:var(--blue);height:2.3em;width:2.3em;border-radius:.65em}
-#reportDetail .reportGlyph svg{stroke-width:1.7;width:1.25em;height:1.25em}
-#reportDetail .icon{width:2.16em;height:2.16em}
-#reportDetail #detailClose{margin-left:.25em}
-#saveCase,#viewSaved{white-space:nowrap;font-size:.84em;font-weight:650}
-#saveCase{border:1px solid var(--rule);border-radius:2em;min-height:2.57em;padding:0 1em;margin-right:.75em;gap:.4em}
-#saveCase span{font-size:inherit;color:inherit}
-#saveCase[aria-pressed=true]{background:var(--mist);color:#0954d1;border-color:transparent}
-#saveCase[aria-pressed=true] svg{fill:currentColor}
-#viewSaved{color:var(--blue);margin-right:.5em}
-#viewSaved:hover{text-decoration:underline}
-#detailTitle{margin:.25em var(--inset) .28em;font-size:2.53em;font-weight:395;letter-spacing:-.048em}
-.reportSections{display:flex;align-items:stretch;margin-inline:var(--inset);gap:clamp(22px,2.55vw,50px);border-bottom:1px solid var(--rule);font-size:.95em}
-.reportSections button{padding:.66em 0 .87em;margin-bottom:-1px;font-weight:600;color:#505c71;border-bottom:2px solid transparent;white-space:nowrap}
-.reportSections button[aria-pressed=true]{color:var(--blue);border-color:currentColor}
-#reportDetail .reportSections :focus-visible{outline-offset:-2px}
-#detailBody{overflow-y:auto;min-height:0;min-width:0;flex:1;overscroll-behavior:contain;padding:var(--space) var(--inset) 1.65em;scrollbar-width:thin;scrollbar-color:#c8d2e3 transparent}
-#reportDetail #detailBody:focus-visible{outline-offset:-3px}
-#detailBody h3{font-size:1.09em;letter-spacing:-.028em;font-weight:660;line-height:1.24}
-#detailBody h3+p{margin-top:.32em}
-#detailBody p{font-size:.985em}
-#detailBody .caseLink{color:var(--blue);font-weight:650;font-size:.91em;line-height:1.3;gap:.5em;text-decoration:none}
-#detailBody .caseLink:hover{text-decoration:underline;text-underline-offset:.2em}
-#detailBody .caseLink svg{width:1.1em;height:1.1em;transition:transform .22s}
-.caseLink:hover svg{transform:translateX(.18em)}
-.caseSplit,.casePair,.buildGrid,.proofGrid{display:grid;gap:var(--inset);grid-template-columns:minmax(0,1.54fr) minmax(0,1fr)}
-#detailBody .caseHeadline{font-size:1.68em;letter-spacing:-.043em;line-height:1.1;text-wrap:balance;font-weight:550}
-#detailBody .caseHeadline+p{margin-top:.64em}
-.caseIntro{align-self:center}
-.caseIntro>div{margin-top:.88em}
-.casePair p+.caseLink{margin-top:.55em}
-#caseValue .profitStroke{animation:none}
-#reportDetail .caseFlow li{animation:detailReveal .28s both}
-#reportDetail .caseFlow li:nth-child(2){animation-delay:.06s}
-#reportDetail .caseFlow li:nth-child(3){animation-delay:.12s}
-#reportDetail .caseFlow li:nth-child(4){animation-delay:.18s}
-.caseIntro>.caseLink{margin-top:.55em}
-.casePlot{background:var(--navy);border-radius:1em;padding:1.2em 1.55em;display:flex;flex-direction:column;justify-content:center;color:white;font-variant-numeric:tabular-nums;align-self:stretch}
-.plotLabel,.plotAxis,.plotNums{display:flex;align-items:center;justify-content:space-between;gap:.6em}
-.plotLabel{color:white;font-weight:600;font-size:.97em}
-.plotLabel small{color:var(--peri);font-size:.86em;font-weight:450}
-.casePlot strong{font-size:clamp(2em,3.84vw,3.35em);letter-spacing:-.058em;font-weight:420;line-height:1.05;margin-top:.12em}
-.profitPath{color:var(--lime);height:5.7em;width:100%;margin:.38em 0 .2em}
-.plotAxis{font-size:.79em;color:var(--peri)}
-.plotNums{border-top:1px solid #ffffff42;margin-top:.95em;padding-top:.88em}
-.plotNums div:last-child{text-align:right}
-#detailBody .plotNums dt{color:var(--peri);font-size:.87em}
-#detailBody .plotNums dd{color:#fff;font-weight:560;font-size:1.33em;line-height:1.13;letter-spacing:-.027em}
-#detailBody .casePlot .caseLink{color:var(--lime);align-self:flex-start;margin-top:1em}
-.casePath,.casePair,.caseMore,.reviewLead+.caseKPIs{margin-top:var(--space);padding-top:1.05em;border-top:1px solid var(--rule)}
-.casePath .row{gap:1em}
-.caseFlow{list-style:none;display:grid;align-items:center;grid-template-columns:repeat(4,minmax(0,1fr));gap:.9em;padding:0;margin-top:.8em}
-.caseFlow li{display:flex;gap:.75em;align-items:center;line-height:1.2;font-size:.92em;color:var(--muted)}
-.caseFlow li span{border-radius:100%;background:#eff3f9;display:grid;place-items:center;flex:none;width:2.42em;height:2.42em;font-size:.85em;font-weight:650}
-.caseFlow li b{letter-spacing:-.012em;font-weight:560}
-.caseFlow svg{margin-left:auto;flex:none;width:1.24em;height:1.24em;stroke:#8596b3;stroke-width:1.55;fill:none}
-.caseFlow li.critical{color:#a74221}
-.caseFlow .critical b{font-weight:700}
-.caseFlow .critical span{background:#ffefe8}
-.improved li.critical{color:var(--blue)}
-.improved .critical span{background:#e7f1ff}
-.caseFlow+h3{margin-top:1.36em}
-.casePair{grid-template-columns:repeat(2,minmax(0,1fr))}
-.casePair.recommendation{border:none;padding:1.32em 1.55em;background:var(--mist);border-radius:.9em}
-.proofIntro,.shortTop{display:flex;align-items:baseline;justify-content:space-between;gap:.6em;margin-bottom:.98em}
-#detailBody .proofIntro p{font-size:.86em;color:var(--tone);margin:0}
-.proofGrid{grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:1.6em}
-.proofList{display:grid;gap:.13em;align-content:start}
-.proofList button{justify-content:flex-start;line-height:1.23;gap:.86em;border-radius:.62em;padding:.64em .84em;transition:background .2s}
-.proofList button:hover{background:#f5f7fa}
-.proofList button[aria-pressed=true]{background:var(--mist);color:#0954d1}
-.proofList .reportGlyph{font-size:.89em}
-#reportDetail .proofList [aria-pressed=true] .reportGlyph{background:var(--blue);color:white}
-.proofList b{font-size:.97em;display:block;font-weight:640}
-.proofList small{color:var(--tone);display:block;margin-top:.18em;font-size:.81em}
-.proofList button>svg{margin-left:auto;width:1.13em;color:#9aacc6}
-.proofList [aria-pressed=true]>svg{color:var(--blue)}
-#proofText{background:var(--mist);border-radius:1em;padding:1.5em 1.8em;display:grid;align-items:center;min-width:0}
-.proofKicker{color:#0a52c8;font-weight:650;display:block;margin-bottom:.7em;font-size:.92em}
-#proofText blockquote{font:italic 500 1.36em/1.33 Lora,Georgia,serif;letter-spacing:-.022em;margin:.63em 0;text-wrap:pretty;color:var(--navy)}
-#proofText .insight{border-top:1px solid #d5e2f7;padding-top:.85em;margin-top:1.2em;font-size:.94em}
-#proofText .sourceFact{font-size:1.15em;color:var(--navy);letter-spacing:-.018em}
-#proofText .caseLink{display:inline-block;margin-top:.95em}
-#detailBody .caseList{margin-top:1.1em}
-#detailBody .caseList>div{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid #d5e2f7;gap:.9em;padding:.6em 0}
-#detailBody .caseList dd,#detailBody .caseList dt{font-size:.94em}
-#detailBody .caseList dd{margin:0;text-align:right}
-#detailBody .switcher{font-size:.86em;margin-top:.12em}
-#detailBody .switcher button[aria-pressed=true]{color:white}
-#detailBody #caseAssumption{margin:.8em 0 .95em;font-size:.94em}
-.caseFields{display:grid;grid-template-columns:1fr 1fr;gap:.73em 1.2em}
-.caseFields label{font-size:.85em;color:var(--tone);font-weight:560}
-.caseFields input{appearance:textfield;display:block;width:100%;min-width:0;font-size:1.19em;font-weight:600;color:var(--navy);background:white;border:1px solid #c9d2df;padding:.45em .66em;margin-top:.3em;border-radius:.48em;line-height:1.18}
-.caseFields input[aria-invalid=true]{border-color:#a74221}
-#caseLedger{margin-top:1.1em}
-#caseLedger .ledger>div{padding:.45em 0}
-#caseLedger .ledger dt,#caseLedger .ledger dd{font-size:.97em}
-#detailBody .plotCol>p,#detailBody .caseNote{font-size:.88em;margin-top:.94em;color:var(--tone)}
-#detailBody .caseMore{padding:0;border-bottom:1px solid var(--rule)}
-.caseMore summary{padding:.94em 0;color:#0954d1;cursor:pointer;display:flex;align-items:center;justify-content:space-between;font-weight:630;gap:.8em}
-.caseMore summary::-webkit-details-marker{display:none}
-.caseMore summary:after{content:'+';font-size:1.24em;line-height:1;font-weight:480}
-.caseMore[open] summary:after{content:'−'}
-.caseMore[open]{padding-bottom:.72em}
-.specs>div{display:grid;grid-template-columns:1fr 4.4fr;gap:1.6em;border-top:1px solid #e2e8f0;padding:.76em 0}
-#detailBody .specs dt{color:var(--navy);font-size:.97em;font-weight:630}
-#detailBody .specs dd{margin:0;font-size:.97em;font-weight:400;color:var(--muted)}
-.caseStats{display:grid;grid-template-columns:1.24fr 1fr 1fr .8fr;gap:1em;border-bottom:1px solid var(--rule);padding:0 0 1.18em}
-#detailBody .caseStats dd{font-size:1.23em;font-weight:560;letter-spacing:-.03em}
-#detailBody .caseStats dt{font-size:.89em}
-.buildGrid{margin-top:1.2em;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
-.deliverySteps{list-style:none;display:grid;gap:.9em;padding:0;margin-top:.87em}
-.deliverySteps li{display:flex;align-items:baseline;gap:.88em}
-.deliverySteps b{color:var(--blue);font-size:.89em}
-.caseAside{padding:1.22em 1.45em;border-radius:1em;background:var(--mist);font-size:.94em}
-.caseAside>div+div{margin-top:.88em}
-.reviewLead{border-radius:.9em;background:var(--mist);display:grid;align-items:center;grid-template-columns:1fr 2.6fr;gap:1.5em;padding:1.2em 1.48em}
-.reviewLead span{display:block;font-size:.85em;color:#0954d1;font-weight:620;margin-bottom:.26em}
-#detailBody .reviewLead h3{font-size:1.32em}
-#detailBody .reviewLead p{color:var(--navy)}
-#detailBody .caseKPIs{border-collapse:collapse;text-align:left;width:100%;font-size:.95em;line-height:1.32}
-.caseKPIs td,.caseKPIs th{padding:.84em 1.24em .84em 0;vertical-align:top}
-.caseKPIs th{font-weight:640}
-.caseKPIs thead{color:var(--tone);font-size:.91em}
-.caseKPIs tr{border-top:1px solid var(--rule)}
-.caseKPIs td:nth-child(3){color:#0954d1;font-weight:630}
-.caseKPIs td:last-child{padding-right:0;width:39%}
-.caseKPIs td{color:var(--muted);width:20%}
-#detailBody .shortTop h3{font-size:1.5em}
-.chosenRows>div{display:grid;align-items:center;grid-template-columns:1fr auto auto;gap:2em;border-bottom:1px solid var(--rule);padding:.78em 0}
-#detailBody .chosenRows p{font-size:.82em;margin-top:.22em}
-.chosenRows strong{font-weight:600}
-.chosenRows b{font-weight:600}
-@media(min-width:721px) and (max-width:1040px){
- #reportDetail{--inset:2.55vw;width:95vw;height:min(94dvh,46.5em);--space:1.2em}
- .reportSections{gap:.3em;justify-content:space-between;font-size:clamp(13px,1.54vw,15px)}
- .caseSplit{grid-template-columns:1.46fr 1fr}
- .caseFlow{gap:.6em}
- .caseFlow li{gap:.52em;font-size:.86em}
- .casePlot{padding:1.2em}
- .proofGrid{grid-template-columns:.85fr 1.28fr;gap:1em}
- #proofText{padding:1.1em 1.25em}
- .caseFields{gap:.78em}
- .caseFields label{display:flex;flex-direction:column;justify-content:space-between}
- .casePair,.buildGrid{gap:1.2em}
- .caseKPIs td,.caseKPIs th{padding-top:.63em;padding-bottom:.63em}
- #detailBody .caseHeadline{font-size:1.48em}
+@media(max-width:510px){
+ #deck #control #planHeading{font-size:12.35vw}
+ #planSubtitle,#methodSubtitle,#effortSubtitle{max-width:16em;align-self:center}
 }
-@media(max-width:820px){
- #reportDetail .reportCrumb span,#reportDetail .reportCrumb b{display:none}
- #detailBody .switcher button{padding:.65em .77em}
-}
-@media(max-width:720px){
- #reportDetail{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0;--inset:clamp(16px,4.2vw,24px);--space:1.18em;font-size:15px}
- #reportDetail .reportTop{gap:.5em;padding-top:max(1em,env(safe-area-inset-top))}
- #reportDetail .reportNav{gap:.44em}
- #reportDetail .reportCrumb{font-size:.86em;white-space:nowrap}
- #reportDetail .icon{width:2.1em;height:2.1em}
- #reportDetail #detailClose{margin:0}
- #detailTitle{font-size:clamp(25px,6.6vw,33px);margin-top:.54em;margin-bottom:.48em}
- #reportDetail #saveCase{font-size:1em;width:2.16em;min-height:2.16em;margin:0;padding:0}
- #saveCase span,#detailCount{display:none}
- #viewSaved{margin-right:0;font-size:.79em}
- .reportSections{gap:0;display:grid;grid-template-columns:.94fr 1.1fr 1.2fr;font-size:clamp(11.5px,3.13vw,14px)}
- .reportSections button{min-height:2.85em;margin-bottom:0;padding:.72em .14em;font-size:inherit;letter-spacing:-.014em}
- .reportSections button[aria-pressed=true]{background:var(--mist);border-radius:.4em .4em 0 0}
- .caseSplit,.buildGrid,.casePair,.reviewLead,.proofGrid,.specs>div{grid-template-columns:minmax(0,1fr);gap:1.15em}
- .caseSplit,.casePair{gap:1.28em}
- .reviewLead,.specs>div{gap:.42em}
- .casePlot{padding:1.16em 1.32em}
- .casePlot strong{font-size:2.3em}
- .profitPath{height:5.2em}
- .caseFlow{grid-template-columns:1fr;gap:.52em}
- .caseFlow li{font-size:.95em}
- .caseFlow li span{font-size:.8em}
- .caseFlow svg{display:none}
- .proofIntro{flex-direction:column;align-items:flex-start;gap:.6em}
- .casePath .row{align-items:baseline}
- #detailBody .casePath .caseLink{font-size:.85em}
- #detailBody .caseHeadline{font-size:1.56em}
- #proofText{padding:1.2em}
- #proofText blockquote{font-size:1.15em}
- .proofList{grid-template-columns:1fr 1fr;gap:.36em}
- .proofList button{padding:.54em;justify-content:flex-start;font-size:.91em;border:1px solid var(--rule)}
- .proofList button[aria-pressed=true]{border-color:var(--blue)}
- .proofList button>svg,.proofList .reportGlyph{display:none}
- .proofList button:last-child{grid-column:span 2}
- .proofList button:last-child small{display:inline;margin-left:1em}
- .proofList button:last-child b{display:inline}
- #detailBody .switcher{width:100%;display:flex;justify-content:space-between;font-size:clamp(12px,3.1vw,14px)}
- #detailBody .switcher button{flex:1;padding:.7em .34em}
- .caseStats{grid-template-columns:1fr 1fr;gap:1em .7em}
- .caseFields{gap:.72em}
- .caseFields label{display:flex;flex-direction:column;justify-content:space-between;font-size:.84em}
- .caseFields input{font-size:16px}
- #detailBody .caseStats dd{font-size:1.12em}
- #detailBody .caseKPIs,#detailBody .caseKPIs tbody{display:block;border:0;padding:0}
- .caseKPIs thead{position:absolute;clip-path:inset(100%);height:1px;width:1px;overflow:hidden}
- .caseKPIs tr{display:block;padding:.8em 0}
- .caseKPIs td,.caseKPIs td:last-child{display:grid;width:100%;grid-template-columns:6.7em auto;padding:.22em 0;gap:.5em}
- .caseKPIs th{display:block;padding:.12em 0 .5em;font-size:1.08em}
- .caseKPIs td:before{content:attr(data-name);font-weight:500;color:var(--tone)}
- .chosenRows>div{gap:.75em}
- .chosenRows strong{font-size:.93em}
- #detailBody{padding-bottom:max(1.5em,env(safe-area-inset-bottom))}
-}
-@media(max-width:380px){
- #reportDetail .reportTop{flex-wrap:wrap;row-gap:.32em}
- #reportDetail .reportNav{margin-left:auto}
- #reportDetail .reportCrumb{font-size:.78em}
- .reportSections{grid-template-columns:.75fr 1.07fr 1.18fr}
-}
-@media(max-height:590px){
- #reportDetail{height:98dvh;max-height:98dvh;--space:1em}
- #reportDetail .reportTop{padding-top:.55em}
- #reportDetail #detailTitle{font-size:1.72em;margin-top:.12em;margin-bottom:.23em}
- #reportDetail .reportSections button{padding:.46em .1em;min-height:2.14em}
-}
-
 
 /* Methodology animation */
 #oak-plan{--base-paper:#fcfbf7;--paper:var(--base-paper);--ink:#161510;--gold:#e9c989;--cobalt:#1458df;--record:#087665;--soft:#514d44;--amber:#d8ad5d;--faint:#dad7ce;color:var(--ink);background:var(--paper);position:relative;container-type:size;isolation:isolate;font:500 14px/1.25 Hanken,Arial,sans-serif}
@@ -1225,35 +799,90 @@ body.mapping #deck #method.slide{display:block;min-height:0;padding:0}
 <section id="control" class="slide" hidden data-title="What you’ll get">
   <div class="planHead">
     <h1 id="planHeading">What <em>you’ll get.</em></h1>
-    <div class="planMeta" hidden>
-      <div class="sampleCaption">Sample report <span id="matchCount" role="status"></span></div>
-      <button class="textLink" id="showContents" aria-haspopup="dialog" aria-controls="planContents">See all 9 sections <svg aria-hidden="true"><use href="#arrow"/></svg></button>
-    </div>
+    <span class="planMeta" hidden>Sample report</span>
   </div>
-  <p id="planSubtitle" data-frame="control">Your personalised AI Transformation Plan.</p>
-  <div id="fullReport" data-frame="report" hidden>
-    <form id="reportFilters" aria-label="Filter opportunities">
-      <button id="quickOnly" type="button" aria-pressed="false" aria-describedby="filterNote"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2 4 14h7l-1 8 10-12h-7z"/></svg>Quick wins</button>
-      <button id="existingOnly" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>Existing tools</button>
-      <select id="deptFilter" aria-label="Department"><option value="">Department</option></select>
-      <select id="budgetFilter" aria-label="Maximum setup cost"><option value="">Setup budget</option><option value="300">Up to £300</option><option value="500">Up to £500</option><option value="750">Up to £750</option><option value="1000">Up to £1,000</option></select>
-      <select id="effortFilter" aria-label="Difficulty"><option value="">Difficulty</option><option value="1">Low</option><option value="2">Medium</option><option value="3">High</option></select>
-      <button type="reset" id="resetReport">Reset filters</button>
-    </form>
-    <div class="fullScroll" tabindex="0" role="region" aria-label="Opportunity comparison">
-      <table id="fullTable" aria-label="Sample report" aria-describedby="measureTip">
-        <thead><tr id="fullHeaders"></tr></thead>
-        <tbody id="fullRows"></tbody>
-      </table>
-      <div id="noMatches" hidden>
-        <p>No opportunities match these filters.</p>
-        <button id="clearEmpty" class="textLink">Show all opportunities <svg aria-hidden="true"><use href="#arrow"/></svg></button>
-      </div>
-    </div>
-    <div class="fullNotes">
-      <p id="measureTip">Select a heading to sort, a figure for the calculation or an opportunity for details.</p>
-      <p id="filterNote"></p>
-    </div>
+  <p id="planSubtitle" data-frame="control" data-cue="What you’ll get">Your personalised AI Transformation Plan.</p>
+  <figure id="fullReport" data-frame="report" data-cue="Sample report" hidden>
+    <table id="fullTable" aria-label="Sample opportunities ranked by first-year net gain" aria-describedby="reportBasis">
+      <thead><tr>
+        <th scope="col">Opportunity</th><th scope="col">Annual<br>benefit</th>
+        <th scope="col">Setup<br>cost</th><th scope="col">Monthly<br>cost</th>
+        <th scope="col">Year 1<br>net</th><th scope="col">ROI</th>
+        <th scope="col">Payback</th><th scope="col">Difficulty</th><th scope="col">Time to<br>launch</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <th scope="row"><span data-ink="report-costs">Follow up open quotes</span><small>Sales</small></th>
+          <td data-label="Annual benefit">£5,760</td>
+          <td data-label="Setup cost"><span data-ink="report-costs">£750</span></td>
+          <td data-label="Monthly cost"><span data-ink="report-costs">£75</span></td>
+          <td data-label="Year 1 net"><span data-ink="report-net">£4,110</span></td>
+          <td data-label="ROI"><span data-ink="report-net">249%</span></td>
+          <td data-label="Payback"><span data-ink="report-payback">1.9 mo</span></td>
+          <td data-label="Difficulty"><span data-ink="report-launch">Low</span></td>
+          <td data-label="Launch"><span data-ink="report-launch">3 days</span></td>
+        </tr>
+        <tr>
+          <th scope="row">Reduce missed visits<small>Scheduling</small></th>
+          <td data-label="Annual benefit">£5,040</td>
+          <td data-label="Setup cost">£1,200</td>
+          <td data-label="Monthly cost">£120</td>
+          <td data-label="Year 1 net">£2,400</td>
+          <td data-label="ROI">91%</td>
+          <td data-label="Payback">4 mo</td>
+          <td data-label="Difficulty">High</td>
+          <td data-label="Launch">15 days</td>
+        </tr>
+        <tr>
+          <th scope="row">Recover unbilled work<small>Finance</small></th>
+          <td data-label="Annual benefit">£2,880</td>
+          <td data-label="Setup cost">£500</td>
+          <td data-label="Monthly cost">£60</td>
+          <td data-label="Year 1 net">£1,660</td>
+          <td data-label="ROI">136%</td>
+          <td data-label="Payback">2.8 mo</td>
+          <td data-label="Difficulty">Low</td>
+          <td data-label="Launch">5 days</td>
+        </tr>
+        <tr>
+          <th scope="row">Stop duplicate entry<small>Operations</small></th>
+          <td data-label="Annual benefit">£2,100</td>
+          <td data-label="Setup cost">£250</td>
+          <td data-label="Monthly cost">£100</td>
+          <td data-label="Year 1 net">£650</td>
+          <td data-label="ROI">45%</td>
+          <td data-label="Payback">3.4 mo</td>
+          <td data-label="Difficulty">Medium</td>
+          <td data-label="Launch">10 days</td>
+        </tr>
+        <tr>
+          <th scope="row">Remove unused licences<small>IT</small></th>
+          <td data-label="Annual benefit">£900</td>
+          <td data-label="Setup cost">£300</td>
+          <td data-label="Monthly cost">£0</td>
+          <td data-label="Year 1 net">£600</td>
+          <td data-label="ROI">200%</td>
+          <td data-label="Payback">4 mo</td>
+          <td data-label="Difficulty">Low</td>
+          <td data-label="Launch">2 days</td>
+        </tr>
+      </tbody>
+    </table>
+    <figcaption id="reportBasis">Illustrative figures cover 12 months from launch and exclude the audit fee.</figcaption>
+  </figure>
+  <div id="reportNotes" aria-live="polite" aria-atomic="true" hidden>
+    <p data-frame="report-costs" data-cue="Setup and monthly costs" hidden><span>£1,650 in first-year costs</span>
+      <svg viewBox="0 0 1000 50" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M564 5 C521 0 445 1 422 45"/><path pathLength="1" d="M426 23 L421 46 L435 41"/></svg>
+    </p>
+    <p data-frame="report-net" data-cue="First-year gain and ROI" hidden><span>£4,110 after costs, a 249% return</span>
+      <svg viewBox="0 0 1000 50" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M712 10 Q640 -6 567 44"/><path pathLength="1" d="M574 24 L566 45 L581 43"/></svg>
+    </p>
+    <p data-frame="report-payback" data-cue="Payback" hidden><span>Under two months to break even</span>
+      <svg viewBox="0 0 1000 50" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M859 3 C839 30 796 0 760 45"/><path pathLength="1" d="M763 23 L759 46 L773 41"/></svg>
+    </p>
+    <p data-frame="report-launch" data-cue="Difficulty and time to launch" hidden><span>Low effort, three days to launch</span>
+      <svg viewBox="0 0 1000 50" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M842 1 Q883 4 904 44"/><path pathLength="1" d="M891 38 L905 45 L902 23"/></svg>
+    </p>
   </div>
 </section>
 <section id="method" class="slide" hidden data-style="dark" data-title="Our methodology" aria-labelledby="methodTitle">
@@ -1523,98 +1152,6 @@ body.mapping #deck #method.slide{display:block;min-height:0;padding:0}
       <button type="submit" class="pill primary">Save</button>
     </div>
   </form>
-</dialog>
-<dialog class="reportDialog" id="measureDialog" aria-labelledby="measureName">
-  <div class="reportTop">
-    <div class="reportCrumb">Sample report <span aria-hidden="true">/</span> <b>Method</b></div>
-    <button class="icon" id="closeMeasure" aria-label="Close explanation" autofocus><svg aria-hidden="true"><use href="#cross"/></svg></button>
-  </div>
-  <div id="measureBody"></div>
-</dialog>
-<dialog class="reportDialog" id="reportDetail" aria-labelledby="detailTitle">
-  <div class="reportTop">
-    <div class="reportCrumb"><span id="caseGlyph" class="reportGlyph"></span>Sample report <span aria-hidden="true">/</span> <b id="detailTeam"></b></div>
-    <div class="reportNav">
-      <button id="viewSaved" hidden></button>
-      <button id="saveCase" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17l-6-4-6 4z" stroke-linejoin="round"/></svg><span>Shortlist</span></button>
-      <button id="detailPrev" class="icon back" aria-label="Previous opportunity"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
-      <span id="detailCount"></span>
-      <button id="detailNext" class="icon" aria-label="Next opportunity"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
-      <button id="detailClose" class="icon" aria-label="Close opportunity"><svg aria-hidden="true"><use href="#cross"/></svg></button>
-    </div>
-  </div>
-  <h2 id="detailTitle" tabindex="-1" aria-live="polite" autofocus></h2>
-  <nav class="reportSections" aria-label="Opportunity details">
-    <button data-section="finding" aria-pressed="true">Findings</button>
-    <button data-section="evidence" aria-pressed="false">Evidence</button>
-    <button data-section="numbers" aria-pressed="false">Financial impact</button>
-    <button data-section="solution" aria-pressed="false">Solution</button>
-    <button data-section="build" aria-pressed="false">Implementation</button>
-    <button data-section="success" aria-pressed="false">Measuring success</button>
-  </nav>
-  <div id="detailBody" tabindex="0" role="region" aria-label="Report detail"></div>
-</dialog>
-
-<dialog class="reportDialog" id="planContents" aria-labelledby="contentsTitle">
-  <div class="reportTop"><h2 id="contentsTitle">Your AI Transformation Plan</h2>
-    <button id="contentsClose" class="icon" aria-label="Close plan contents" autofocus><svg aria-hidden="true"><use href="#cross"/></svg></button>
-  </div>
-  <ol id="planList" aria-label="What’s in your AI Transformation Plan">
-    <li>
-      <button aria-controls="plan-detail-1" aria-expanded="true"><span aria-hidden="true">01</span>Complete opportunity breakdown</button>
-      <div class="planDetail" id="plan-detail-1">
-        <div><p>See where you could grow revenue, recover lost sales, cut costs, boost productivity and eliminate waste.</p></div>
-      </div>
-    </li>
-    <li>
-      <button aria-controls="plan-detail-2" aria-expanded="false"><span aria-hidden="true">02</span>Immediate quick wins</button>
-      <div class="planDetail" id="plan-detail-2" inert>
-        <div><p>Start with low-cost changes you can make straight away, often with tools you already own.</p></div>
-      </div>
-    </li>
-    <li>
-      <button aria-controls="plan-detail-3" aria-expanded="false"><span aria-hidden="true">03</span>Financial breakdown</button>
-      <div class="planDetail" id="plan-detail-3" inert>
-        <div><p>Rank opportunities by expected ROI, cost, difficulty, time to implement and payback period.</p></div>
-      </div>
-    </li>
-    <li>
-      <button aria-controls="plan-detail-4" aria-expanded="false"><span aria-hidden="true">04</span>Industry and competitor analysis</button>
-      <div class="planDetail" id="plan-detail-4" inert>
-        <div><p>See how others in your industry use AI, where competitors are ahead and where you could gain an advantage.</p></div>
-      </div>
-    </li>
-    <li>
-      <button aria-controls="plan-detail-5" aria-expanded="false"><span aria-hidden="true">05</span>Technology review</button>
-      <div class="planDetail" id="plan-detail-5" inert>
-        <div><p>Find features you’re paying for but rarely use, tools that do the same job and subscriptions you could cancel.</p></div>
-      </div>
-    </li>
-    <li>
-      <button aria-controls="plan-detail-6" aria-expanded="false"><span aria-hidden="true">06</span>Recommended solutions</button>
-      <div class="planDetail" id="plan-detail-6" inert>
-        <div><p>Compare the pros and cons of each option, including doing nothing. See which one we recommend and why.</p></div>
-      </div>
-    </li>
-    <li>
-      <button aria-controls="plan-detail-7" aria-expanded="false"><span aria-hidden="true">07</span>Implementation roadmap</button>
-      <div class="planDetail" id="plan-detail-7" inert>
-        <div><p>See what to tackle first, what can wait and what isn’t worth the investment. You choose what to take forward.</p></div>
-      </div>
-    </li>
-    <li>
-      <button aria-controls="plan-detail-8" aria-expanded="false"><span aria-hidden="true">08</span>Developer-ready implementation guide</button>
-      <div class="planDetail" id="plan-detail-8" inert>
-        <div><p>Get step-by-step instructions for the first change. Our team, your developers or another supplier can use them.</p></div>
-      </div>
-    </li>
-    <li>
-      <button aria-controls="plan-detail-9" aria-expanded="false"><span aria-hidden="true">09</span>One-page executive summary</button>
-      <div class="planDetail" id="plan-detail-9" inert>
-        <div><p>Share the biggest opportunities, their estimated value and our recommended first step on one page.</p></div>
-      </div>
-    </li>
-  </ol>
 </dialog>
 <dialog id="info" aria-labelledby="infoTitle">
   <div class="row"><span id="infoLabel" class="flag"></span><button id="dismiss" class="icon" aria-label="Close"><svg><use href="#cross"/></svg></button></div>
@@ -2984,1224 +2521,7 @@ function auditDetail(i,factors){
 }
 
 
-// Fictional report examples. Setup is one-off, gross benefit and running costs are monthly.
-const examples=[
- {
-  "title": "Remove unused licences",
-  "team": "IT",
-  "icon": "licence",
-  "setup": 300,
-  "monthly": 0,
-  "gross": 75,
-  "days": 2,
-  "effort": 1,
-  "finding": "Five paid accounts have had no sign-ins for 90 days. Their owners have left, but the subscriptions still renew each month.",
-  "source": "Sign-in history, staff list and subscription invoices",
-  "action": "Confirm nobody relies on the accounts, then cancel the spare seats at renewal. Add a licence check to the leaving process.",
-  "basis": "5 unused seats × £15 per seat",
-  "caveat": "Savings start when billing stops. A fixed contract could delay them.",
-  "owner": "IT lead",
-  "steps": [
-   "Match each dormant account to the staff list. Exclude shared accounts and service logins.",
-   "Transfer any files and remove the five spare seats at the next renewal. Record the change on the supplier portal.",
-   "Check the next invoice for a £75 reduction and confirm nobody lost access. Repeat the check quarterly."
-  ],
-  "alternative": "Use the supplier’s existing usage report and a calendar reminder to check the bill at renewal.",
-  "headline": "Five unused licences still cost £75 a month.",
-  "cause": "IT closes the leaving checklist when access ends. The supplier bills for the number of seats on the contract, which only changes when someone requests it.",
-  "impact": "The business keeps paying for empty seats. The earliest saving depends on the supplier’s notice period and minimum seat count.",
-  "before": [
-   "HR confirms departure",
-   "IT blocks access",
-   "Seat stays on contract",
-   "Supplier bills again"
-  ],
-  "after": [
-   "HR confirms departure",
-   "IT checks dependencies",
-   "IT reduces seat count",
-   "Finance checks invoice"
-  ],
-  "gap": 2,
-  "voices": [
-   [
-    "IT administrator",
-    "IT",
-    "I block the login on their last day. I can tick the job off without opening the supplier’s billing page.",
-    "The checklist ends before anyone reviews the subscription."
-   ],
-   [
-    "Accounts assistant",
-    "Finance",
-    "The bill gives me a seat count and a price. I can’t see who those seats belong to.",
-    "Finance needs a seat count from IT to spot a mismatch."
-   ]
-  ],
-  "records": [
-   [
-    "Staff list and sign-in log",
-    "90 days",
-    "The five accounts with no activity belong to people whose leaving dates have passed. Their logins are disabled."
-   ],
-   [
-    "Supplier invoice",
-    "Latest renewal",
-    "The invoice still includes all five seats at £15 each. The supplier portal shows no pending reduction."
-   ]
-  ],
-  "synthesis": "The staff list explains the inactivity. The invoice shows why disabling access alone left the bill unchanged.",
-  "verify": "Ask the supplier when the seat count can fall and confirm each account’s files and scheduled tasks have a new owner.",
-  "solution": "Add a billing check to the existing leaving form. IT records the seat count before and after each change. Finance checks the supplier’s confirmation against the next invoice before closing the task.",
-  "tradeoff": "A manual check works for a small team. A separate monitoring tool would reduce the £75 monthly saving.",
-  "spec": [
-   [
-    "Trigger",
-    "When HR confirms a departure, assign IT a separate billing task due before the supplier’s notice deadline."
-   ],
-   [
-    "Data",
-    "Match staff ID to account email. Record the subscription, renewal date, approved seat count and supplier confirmation."
-   ],
-   [
-    "Exceptions",
-    "Hold shared accounts, scheduled tasks or files without a new owner for review. Keep the existing access removal deadline."
-   ],
-   [
-    "Acceptance test",
-    "Test one departure and one shared account. Only the approved seat should leave the bill. Check that transferred files still open."
-   ]
-  ],
-  "kpis": [
-   [
-    "Unused paid seats",
-    "5",
-    "0 at renewal",
-    "Compare the supplier’s seat count with the approved list after renewal."
-   ],
-   [
-    "Monthly spend on leavers",
-    "£75",
-    "£0",
-    "Check recurring charges on the first full invoice after the change."
-   ],
-   [
-    "Access disruptions",
-    "Measure in pilot",
-    "0",
-    "Review support requests for lost files or broken tasks after each change."
-   ]
-  ],
-  "decision": "At the next renewal, the IT lead confirms the £75 monthly reduction with Finance. Investigate any affected user or missing file before cancelling more seats.",
-  "risk": "An inactive login may own a shared folder. Transfer ownership and ask the receiving team to open the files before removing the seat.",
-  "volume": 5,
-  "unit": "Seats removed",
-  "rate": 15,
-  "price": "Monthly cost per seat",
-  "cap": 5,
-  "review": "At the next renewal",
-  "sample": "Five accounts have been inactive for 90 days. The owners have left, but the next opportunity to reduce the bill depends on the contract.",
-  "test": "Compare the first full invoice after renewal with the last bill.",
-  "samples": [
-   [
-    [
-     "Last sign-in",
-     "Over 90 days ago"
-    ],
-    [
-     "Former staff",
-     "5 matches"
-    ],
-    [
-     "Access",
-     "5 disabled logins"
-    ]
-   ],
-   [
-    [
-     "Excess seats",
-     "5"
-    ],
-    [
-     "Monthly unit price",
-     "£15"
-    ],
-    [
-     "Charge still recurring",
-     "£75 a month"
-    ]
-   ]
-  ],
-  "questions": [
-   "How do you close a leaver’s account?",
-   "What can you check on a supplier bill?"
-  ],
-  "ref": [
-   "Microsoft 365",
-   "Changing licence quantities",
-   "A supplier may limit when an organisation can reduce the seats it pays for. Check the subscription terms and the next eligible date."
-  ],
-  "handoff": "Leaver checklist and supplier billing portal",
-  "why": "Linking the two checks makes the saving visible on the next bill. The existing portal already tracks the subscription.",
-  "url": "https://learn.microsoft.com/en-us/microsoft-365/commerce/buy-licenses?view=o365-worldwide"
- },
- {
-  "title": "Recover unbilled work",
-  "team": "Finance",
-  "icon": "invoice",
-  "setup": 500,
-  "monthly": 60,
-  "gross": 240,
-  "days": 5,
-  "effort": 1,
-  "finding": "Nine chargeable extras were signed off over three months but never appeared on an invoice. The job record closes before finance sees the extras.",
-  "source": "Signed job sheets, invoice lines and finance interviews",
-  "action": "Match completed jobs to invoices each Friday. Send the gaps to finance for approval before anything goes to a customer.",
-  "basis": "3 unbilled extras × £80 collected per extra",
-  "caveat": "Count only work that would otherwise go unbilled. Exclude disputed items, tax and collection costs from the £80.",
-  "owner": "Finance manager",
-  "steps": [
-   "Agree the job ID used in both systems. Match last month’s completed jobs to invoice lines in a spreadsheet.",
-   "Flag unbilled extras after five working days. Let finance dismiss exceptions or add approved items to the next invoice.",
-   "After 30 days, check actual cash received. Expand if collections cover the £60 monthly cost and no item was billed twice."
-  ],
-  "alternative": "For the first month, have Finance check a weekly export against signed job sheets by hand.",
-  "headline": "Nine approved extras never reached an invoice.",
-  "cause": "The invoice draws its lines from the original order. A customer can sign for extra work on the job sheet without anyone updating that order.",
-  "impact": "Completed work can go unpaid. The amount recoverable depends on the agreed price, evidence of approval and whether the customer has already paid another way.",
-  "before": [
-   "Customer signs extra",
-   "Team closes job",
-   "Extra misses invoice",
-   "Payment falls short"
-  ],
-  "after": [
-   "Customer signs extra",
-   "Team closes job",
-   "Finance checks gaps",
-   "Finance tracks payment"
-  ],
-  "gap": 2,
-  "voices": [
-   [
-    "Field supervisor",
-    "Operations",
-    "We put the extra parts on the sheet and get a signature. Once I close the job, I assume the office sees it.",
-    "The field team expects the signed sheet to update billing."
-   ],
-   [
-    "Billing clerk",
-    "Finance",
-    "I raise the invoice from the order. I only go back to the job sheet if someone flags a difference.",
-    "Finance sees the original amount unless someone flags the extra."
-   ]
-  ],
-  "records": [
-   [
-    "Signed job sheets",
-    "Three months",
-    "Nine approved extras have a job reference, a chargeable item and a customer signature. One example is an additional call-out on job J-208."
-   ],
-   [
-    "Invoice lines",
-    "Job J-208 and eight others",
-    "J-208 shows the original work only. The other eight extras also have no matching invoice line under their job references."
-   ]
-  ],
-  "synthesis": "Both teams follow their usual process. The signature sits on the job sheet while Finance works from an earlier copy of the order.",
-  "verify": "Check consolidated invoices, credits and disputed items before counting an extra as missed. Confirm the £80 average against cash receipts.",
-  "solution": "Use a shared spreadsheet to compare signed extras with invoice lines. Give Finance a short list of unmatched items with links to the original paperwork. A reviewer records the reason for each decision.",
-  "tradeoff": "A manual check is quick to start but takes longer as volume grows. An automatic invoice risks charging twice. Keep final approval with Finance.",
-  "spec": [
-   [
-    "Trigger",
-    "Each Friday, review signed extras outstanding for at least five working days. Recheck open items against the latest invoices."
-   ],
-   [
-    "Data",
-    "Match job ID and extra ID to the invoice reference. Show approval date, quantity, agreed rate, invoice number and payment status."
-   ],
-   [
-    "Exceptions",
-    "Route partial payments, bundled charges, credits and missing signatures to Finance. Require a reason to dismiss a match."
-   ],
-   [
-    "Acceptance test",
-    "Run the same export twice with one invoiced and one missing extra. Show one review item. Clear it when its invoice appears."
-   ]
-  ],
-  "kpis": [
-   [
-    "Unbilled extras",
-    "9 in three months",
-    "0 unexplained after review",
-    "Reconcile all signed extras to invoice lines or a documented exception."
-   ],
-   [
-    "Cash recovered",
-    "Measure in pilot",
-    "£240 a month",
-    "Match receipts to flagged items and deduct tax and collection costs."
-   ],
-   [
-    "Duplicate charges",
-    "Measure in pilot",
-    "0",
-    "Check each approved extra against all invoices and credits for that job."
-   ]
-  ],
-  "decision": "At day 30, the finance manager checks receipts. Expand only if net collections exceed £60 a month and no customer has been charged twice.",
-  "risk": "A bundled invoice may hide a valid charge. Require Finance to check the original agreement before requesting payment.",
-  "volume": 3,
-  "unit": "Extras collected",
-  "rate": 80,
-  "price": "Net payment per extra",
-  "cap": 3,
-  "review": "After 30 days",
-  "sample": "We matched three months of signed job sheets to invoices. Some extras could still appear on a consolidated bill.",
-  "test": "Check each flagged item against subsequent invoices and payments.",
-  "samples": [
-   [
-    [
-     "Period",
-     "Three months"
-    ],
-    [
-     "Signed extras in question",
-     "9"
-    ],
-    [
-     "Example",
-     "J-208 · additional call-out"
-    ]
-   ],
-   [
-    [
-     "Original job J-208",
-     "Invoiced"
-    ],
-    [
-     "Signed call-out",
-     "No matching line"
-    ],
-    [
-     "Next check",
-     "Consolidated bills and credits"
-    ]
-   ]
-  ],
-  "questions": [
-   "Where do you record additional work?",
-   "Which document do you use to raise an invoice?"
-  ],
-  "ref": [
-   "Xero Projects",
-   "Invoicing project expenses",
-   "Project tools can list uninvoiced time and expenses. Check whether signed extras make it into the project before relying on that list."
-  ],
-  "handoff": "Job sheets, invoice export and a shared spreadsheet",
-  "why": "A weekly check gives Finance time to catch work that missed the invoice and verify customer approval before requesting payment.",
-  "url": "https://central.xero.com/0/article/Create-a-tasks-expenses-invoice-in-Projects"
- },
- {
-  "title": "Stop duplicate entry",
-  "team": "Operations",
-  "icon": "copy",
-  "setup": 250,
-  "monthly": 100,
-  "gross": 175,
-  "days": 10,
-  "effort": 2,
-  "finding": "The team retypes order details into the scheduling system. Over four weeks, seven hours of paid overtime went to copying the same fields.",
-  "source": "Order records, time sheets and staff walkthroughs",
-  "action": "Send approved order details straight into the scheduler. Leave missing addresses or conflicting dates for a person to review.",
-  "basis": "7 hours of paid overtime × £25 per hour",
-  "caveat": "This is a cash saving only if the overtime bill falls. Otherwise, record the time released as extra capacity.",
-  "owner": "Operations lead",
-  "steps": [
-   "Compare the order and scheduling fields. Pick one order type with reliable dates and addresses.",
-   "Trial the connection on 20 orders. Use the order ID to prevent duplicates and route incomplete records to a queue.",
-   "Compare payroll and error rates after four weeks. Stop if overtime savings do not cover the £100 monthly cost."
-  ],
-  "alternative": "Test a daily batch import through the scheduler before setting up a live connection.",
-  "headline": "Re-entering orders took seven hours of paid overtime.",
-  "cause": "Approval creates an order in one system but leaves the scheduler blank. Staff copy each address and date by hand before the next day’s diary can close.",
-  "impact": "The team spent £175 on this work in four weeks. The time becomes a cash saving only if the overtime bill falls.",
-  "before": [
-   "Order approved",
-   "Team opens order",
-   "Staff retype details",
-   "Visit scheduled"
-  ],
-  "after": [
-   "Order approved",
-   "Check order ID",
-   "Import valid details",
-   "Visit scheduled"
-  ],
-  "gap": 2,
-  "voices": [
-   [
-    "Order administrator",
-    "Sales",
-    "I’ve already checked the address and agreed the date with the customer by the time I approve the order.",
-    "The order already holds the details needed for scheduling."
-   ],
-   [
-    "Diary coordinator",
-    "Operations",
-    "If orders come in at half four, I stay to type them in. The crews need the diary before they leave in the morning.",
-    "The deadline pushes late data entry into paid overtime."
-   ]
-  ],
-  "records": [
-   [
-    "Order and diary records",
-    "Staff walkthrough",
-    "The same postcode, street address and visit date appear on both screens. The coordinator enters each value again after approval."
-   ],
-   [
-    "Time sheets and payroll",
-    "Four weeks",
-    "Approved overtime entries for diary entry total seven hours at £25 an hour. Other overtime is excluded."
-   ]
-  ],
-  "synthesis": "The walkthrough shows which fields repeat. The time sheets show how much of that work the business pays for at the overtime rate.",
-  "verify": "Check whether the late shift would still be needed for calls or dispatch. Compare weeks with similar order volumes before estimating savings.",
-  "solution": "Pass approved orders to the scheduler through a connector. Match each order ID to the diary and send only missing or conflicting details to the coordinator for review.",
-  "tradeoff": "A live connection handles late changes faster. Pay for it only if a scheduled import still leaves staff working past the end of the shift.",
-  "spec": [
-   [
-    "Trigger",
-    "Import newly approved orders before the diary deadline. Record the last successful import so a failed batch can be retried."
-   ],
-   [
-    "Data",
-    "Map order ID to the diary reference, site address to the visit location and agreed date to the requested slot."
-   ],
-   [
-    "Exceptions",
-    "Skip existing IDs. Flag changed dates, unavailable slots and incomplete addresses for review. Keep confirmed visits unchanged."
-   ],
-   [
-    "Acceptance test",
-    "Import 20 rows, including one duplicate and one missing address. Expect 18 new visits, one skipped duplicate and one review item."
-   ]
-  ],
-  "kpis": [
-   [
-    "Overtime spent copying",
-    "7 hours in four weeks",
-    "0 hours",
-    "Compare coded time sheets for similar order volumes over four weeks."
-   ],
-   [
-    "Overtime cost",
-    "£175 in four weeks",
-    "£0 for copying",
-    "Verify the reduction on payroll and record any new time spent fixing imports."
-   ],
-   [
-    "Booking errors",
-    "Measure before pilot",
-    "No increase",
-    "Check wrong dates, addresses and duplicate visits per 100 approved orders."
-   ]
-  ],
-  "decision": "After four weeks, the operations lead compares payroll and errors. Keep the paid connection only if monthly savings exceed £100 and booking errors have not risen.",
-  "risk": "A delayed retry can create a second visit. Check the order ID again before saving and send conflicting updates to the coordinator.",
-  "volume": 7,
-  "unit": "Paid hours saved",
-  "rate": 25,
-  "price": "Overtime rate per hour",
-  "cap": 7,
-  "review": "After four weeks",
-  "sample": "That cost £175 over four weeks. If the shift still runs late, the change frees up time but won’t cut the wage bill.",
-  "test": "Compare payroll for periods with similar order volumes.",
-  "samples": [
-   [
-    [
-     "Order ID",
-     "O-146 · approved"
-    ],
-    [
-     "Values entered twice",
-     "Address, postcode and date"
-    ],
-    [
-     "Second entry",
-     "Scheduling diary"
-    ]
-   ],
-   [
-    [
-     "Time sheet category",
-     "Diary entry"
-    ],
-    [
-     "Overtime",
-     "7 hours × £25"
-    ],
-    [
-     "Pay for four weeks",
-     "£175"
-    ]
-   ]
-  ],
-  "questions": [
-   "Which details do you check before approval?",
-   "What keeps you working late?"
-  ],
-  "ref": [
-   "Excel Power Query",
-   "Matching data in two tables",
-   "A merge can match rows from two exports on a common field. Test the order ID match before paying for a live connection."
-  ],
-  "handoff": "Order system, connector and scheduling diary",
-  "why": "Checking each ID before import avoids a second booking. Staff concentrate on exceptions and retain final control of conflicting dates.",
-  "url": "https://support.microsoft.com/en-us/excel/combine-multiple-queries-power-query"
- },
- {
-  "title": "Follow up open quotes",
-  "team": "Sales",
-  "icon": "quote",
-  "setup": 750,
-  "monthly": 75,
-  "gross": 480,
-  "days": 3,
-  "effort": 1,
-  "finding": "Of 60 quotes reviewed, 20 had no follow-up on record after seven days. All 20 were missing an owner and a next action.",
-  "source": "Quote history, customer emails and sales interviews",
-  "action": "Give every open quote an owner and a follow-up date. Start with reminders in the existing sales system and let the owner decide when to contact the customer.",
-  "basis": "2 extra orders × £240 contribution per order",
-  "caveat": "Two additional sales a month is an assumption. Use profit after direct costs, and check that the orders are genuinely additional.",
-  "owner": "Sales manager",
-  "steps": [
-   "Review the last 60 quotes. Exclude accepted and declined work, and record the usual win rate.",
-   "Set a reminder after seven days for half of the eligible quotes. Leave the other half on the usual process for comparison.",
-   "After six weeks, compare win rates and profit. Extend only if the extra contribution covers the running cost and customers are happy."
-  ],
-  "alternative": "Use a weekly export of open quotes and assign each one to a sales adviser at the team meeting.",
-  "headline": "One in three quotes had no recorded follow‑up after a week.",
-  "cause": "Sending a quote closes the estimator’s task. Sales sees the quote in the shared inbox, but the system leaves the next action and its owner blank.",
-  "impact": "Customers with unanswered questions may go elsewhere. The records show a gap in follow-up. Only a trial can tell us how many orders it costs.",
-  "before": [
-   "Prepare quote",
-   "Email customer",
-   "No owner assigned",
-   "Wait for a reply"
-  ],
-  "after": [
-   "Prepare quote",
-   "Email customer",
-   "Assign a sales owner",
-   "Review on day seven"
-  ],
-  "gap": 2,
-  "voices": [
-   [
-    "Estimator",
-    "Estimating",
-    "I copy Sales in when I send the price. I thought that put it on their call list.",
-    "The estimator treats copying an inbox as a handover."
-   ],
-   [
-    "Sales adviser",
-    "Sales",
-    "My morning list only shows quotes assigned to me. I wouldn’t see that one unless the customer replied.",
-    "The sales queue only picks up quotes with a named owner."
-   ]
-  ],
-  "records": [
-   [
-    "Quote history",
-    "60 sent quotes",
-    "20 quotes had no follow-up logged by day seven. In those cases, the next action and owner fields were blank."
-   ],
-   [
-    "Customer emails",
-    "Quote Q-1042",
-    "The estimator copied Sales into the original email. The next message was a customer asking about delivery on day nine."
-   ]
-  ],
-  "synthesis": "The estimator expects a handover. The sales adviser sees no task. Q-1042 shows how a quote can reach the right inbox without reaching anyone’s work list.",
-  "verify": "Check call logs for the 20 quotes. A phone call missing from the sales system would overstate the gap.",
-  "solution": "Use the sales system’s task list. On sending a quote, assign the account owner and set a review date. On day seven, the adviser checks recent contact and chooses whether to call, defer or close the task.",
-  "tradeoff": "An export avoids setup work. Someone must still remove accepted quotes and check recent calls before each review.",
-  "spec": [
-   [
-    "Trigger",
-    "When a pilot quote changes to Sent, create one review task due seven calendar days after dispatch. Use the quote ID to prevent duplicates."
-   ],
-   [
-    "Data",
-    "Map quote ID to task reference, account owner to assignee and sent date to the review date. Read status and last contact before prompting."
-   ],
-   [
-    "Exceptions",
-    "Route missing owners to the sales manager. Suppress reminders for closed quotes and flag recent contact for review."
-   ],
-   [
-    "Acceptance test",
-    "Send the same event twice. One task should appear. Accept the quote on day six and confirm no reminder appears on day seven."
-   ]
-  ],
-  "kpis": [
-   [
-    "Follow-up gap",
-    "20 of 60 at day seven",
-    "0 overdue by day eight",
-    "Count open pilot quotes with no call, email or recorded decision one day after the reminder."
-   ],
-   [
-    "Extra orders",
-    "Usual-process group",
-    "2 per month",
-    "Apply the difference in win rates to monthly eligible quotes. Allow equal time to convert."
-   ],
-   [
-    "Customer complaints",
-    "Usual-process group",
-    "No increase",
-    "Compare complaints per 100 eligible quotes in each group over the six weeks."
-   ]
-  ],
-  "decision": "After six weeks, the sales manager expands only if extra monthly contribution exceeds £75 and complaints stay level or fall. Extend the test if results are unclear.",
-  "risk": "A recently contacted customer could receive a second call. Show the last interaction and require an adviser to approve contact.",
-  "volume": 2,
-  "unit": "Extra orders",
-  "rate": 240,
-  "price": "Contribution per order",
-  "cap": 20,
-  "review": "After six weeks",
-  "sample": "Of 60 quotes reviewed, 20 had no assigned owner or next action. Some customers may have received calls that staff didn’t log.",
-  "test": "Compare similar quotes with and without reminders.",
-  "samples": [
-   [
-    [
-     "Quotes reviewed",
-     "60"
-    ],
-    [
-     "Follow-up recorded",
-     "40"
-    ],
-    [
-     "No record by day 7",
-     "20 of 60 · 33%"
-    ]
-   ],
-   [
-    [
-     "Day 0",
-     "Quote Q-1042 sent"
-    ],
-    [
-     "Day 7",
-     "No assigned task"
-    ],
-    [
-     "Day 9",
-     "Customer asks about delivery"
-    ]
-   ]
-  ],
-  "questions": [
-   "What happens once you send a price?",
-   "How do you decide who needs a call?"
-  ],
-  "ref": [
-   "Dynamics 365 Sales",
-   "Sequence templates",
-   "A sales sequence can prompt staff to take the next action. Check whether the current sales tool can trigger a task from a sent quote."
-  ],
-  "handoff": "Sales system and shared inbox",
-  "why": "Internal prompts leave the sales adviser in control of timing. A customer who has already phoned needn’t receive an automated message.",
-  "url": "https://learn.microsoft.com/en-us/dynamics365/sales/sequence-templates"
- },
- {
-  "title": "Reduce missed visits",
-  "team": "Scheduling",
-  "icon": "calendar",
-  "setup": 1200,
-  "monthly": 120,
-  "gross": 420,
-  "days": 15,
-  "effort": 3,
-  "finding": "Eight appointments a month go unused on average. Customers can cancel by phone, but the scheduling team often hears too late to refill the slot.",
-  "source": "Booking log, cancellation timestamps and call records",
-  "action": "Offer a simple confirmation or rescheduling link 48 hours before a visit. Let the scheduling team offer released slots to waiting customers.",
-  "basis": "3 rebooked visits × £140 contribution per visit",
-  "caveat": "Count only additional completed visits. Moving an existing appointment forward is not an extra sale.",
-  "owner": "Scheduling lead",
-  "steps": [
-   "Check contact preferences, booking permissions and the existing reminder feature. Agree who manages cancellations.",
-   "Test one diary for four weeks. Confirm released slots before offering them to the waiting list and guard against double bookings.",
-   "Compare completed visits with a similar diary. Extend if three extra slots a month are filled without increasing complaints."
-  ],
-  "alternative": "Try personal calls for high-value bookings before connecting the diary to a messaging service.",
-  "headline": "Eight appointments go unused each month on average.",
-  "cause": "Reception records cancellations in a call log. The scheduler only sees the vacancy when someone updates the diary, sometimes minutes before the visit.",
-  "impact": "An empty slot costs a visit if someone else could have taken it. The booking log alone cannot tell us how many customers were available at short notice.",
-  "before": [
-   "Book visit",
-   "Customer phones",
-   "Diary still says booked",
-   "Slot goes unused"
-  ],
-  "after": [
-   "Book visit",
-   "Check 48 hours ahead",
-   "Confirm release",
-   "Offer slot to waitlist"
-  ],
-  "gap": 2,
-  "voices": [
-   [
-    "Receptionist",
-    "Customer service",
-    "When the phones are busy I log the cancellation and pass the list over after the rush.",
-    "The customer’s call and the diary update happen at different times."
-   ],
-   [
-    "Diary coordinator",
-    "Scheduling",
-    "I’ve got customers who can come in tomorrow. By the time a gap appears for this afternoon, most can’t get here.",
-    "The waiting list becomes much less useful when notice is short."
-   ]
-  ],
-  "records": [
-   [
-    "Booking diary",
-    "Three months",
-    "24 slots ended without a completed visit. The diary shows the time each slot reopened and whether a replacement attended."
-   ],
-   [
-    "Call log and diary",
-    "Visit V-208",
-    "Reception logged a cancellation at 09:10. The 14:00 slot reopened at 13:35, leaving 25 minutes to find a replacement."
-   ]
-  ],
-  "synthesis": "V-208 shows a delay inside the business even though the customer called early. Both teams describe the same handover. Other gaps may still be genuine no-shows.",
-  "verify": "Match the 24 gaps to calls and waiting-list requests. Separate late notice, internal delays and visits with no suitable replacement.",
-  "solution": "Use the diary’s existing reminder feature to invite confirmation or rescheduling 48 hours ahead. Route phone and online changes into one queue. A scheduler confirms the vacancy before offering it to a suitable waiting customer.",
-  "tradeoff": "Calling first is easy to test. It takes staff time and may leave too little notice to refill a slot. Use a link where customers prefer it.",
-  "spec": [
-   [
-    "Trigger",
-    "At 48 hours before a confirmed visit, send one reminder through the customer’s preferred channel if permitted. Record dispatch against the visit ID."
-   ],
-   [
-    "Data",
-    "Link visit ID, diary, start time, duration and contact preference. Record the cancellation request, slot release and replacement visit ID."
-   ],
-   [
-    "Exceptions",
-    "Keep unanswered bookings in place. Route phone changes to the same queue and block further offers while a replacement holds the slot."
-   ],
-   [
-    "Acceptance test",
-    "Simulate two people accepting one vacancy. Confirm only one can book. Check that an unanswered reminder keeps the original visit."
-   ]
-  ],
-  "kpis": [
-   [
-    "Unused slots",
-    "8 per month",
-    "5 or fewer per month",
-    "Count unfilled slots and no-shows. Compare diaries with similar opening hours and capacity."
-   ],
-   [
-    "Extra completed visits",
-    "Comparison diary",
-    "3 per month",
-    "Compare completed visits per available slot. Exclude customers simply moved from a later date."
-   ],
-   [
-    "Customer complaints",
-    "Comparison diary",
-    "No increase",
-    "Compare complaints about messages and bookings per 100 scheduled visits in both diaries."
-   ]
-  ],
-  "decision": "After four weeks, the scheduling lead expands if the pilot adds at least three completed visits a month without increasing complaints. Otherwise review the gaps first.",
-  "risk": "An unanswered reminder could be mistaken for a cancellation. Keep the booking until the customer explicitly releases it.",
-  "volume": 3,
-  "unit": "Extra visits",
-  "rate": 140,
-  "price": "Contribution per visit",
-  "cap": 8,
-  "review": "After four weeks",
-  "sample": "The diary shows 24 gaps over three months. Late updates explain some of them. A trial will show how many a waiting list can fill.",
-  "test": "Use a similar diary without the new reminders as a comparison.",
-  "samples": [
-   [
-    [
-     "Period",
-     "Three months"
-    ],
-    [
-     "Unused slots",
-     "24"
-    ],
-    [
-     "Average per month",
-     "8"
-    ]
-   ],
-   [
-    [
-     "09:10",
-     "Reception logs cancellation"
-    ],
-    [
-     "13:35",
-     "Diary shows vacancy"
-    ],
-    [
-     "14:00",
-     "Visit V-208 goes unfilled"
-    ]
-   ]
-  ],
-  "questions": [
-   "Where does a phone cancellation go?",
-   "What determines whether you can refill a slot?"
-  ],
-  "ref": [
-   "Microsoft Bookings",
-   "Appointment emails in Teams",
-   "Booking types can include reminder emails. Verify how a cancellation updates your diary before offering the slot to someone else."
-  ],
-  "handoff": "Booking calendar, waiting list and messaging",
-  "why": "Reminders bring decisions forward. A scheduler can still check whether the next customer is suitable before confirming a replacement.",
-  "url": "https://support.microsoft.com/en-us/teams/shifts/create-appointment-types-with-corresponding-emails-in-microsoft-teams"
- }
-];
 const pounds=n=>(n<0?'−':'')+'£'+Math.abs(n).toLocaleString('en-GB',{maximumFractionDigits:2});
-const fmt=n=>Math.round(n).toLocaleString('en-GB');
-let choice=3;
-function results(k,d=examples[k]){
- const benefit=d.gross,monthly=benefit-d.monthly,totalCost=d.setup+12*d.monthly,year=12*benefit-totalCost;
- return {k,benefit,monthly,totalCost,year,roi:year/totalCost*100,pay:monthly>0?d.setup/monthly:Infinity}
-}
-function payback(n,short=false){
- if(!Number.isFinite(n))return 'No payback';
- const m=Math.ceil(n*10-1e-9)/10;
- return m+(short?' mo':m===1?' month':' months')
-}
-const rating=d=>['','Low','Medium','High'][d.effort];
-const duration=d=>d.days+' days';
-const reportIcons={
- licence:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 14h4"/>',
- invoice:'<path d="M5 3h14v18l-3.5-2-3.5 2-3.5-2L5 21zM9 8h6m-6 4h4"/>',
- copy:'<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1M12 14l2 2 4-4"/>',
- quote:'<path d="M3 17l6-6 4 4 8-9m-6 0h6v6"/>',
- calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4m8-4v4m-7 8 2 2 4-4"/>'
-};
-const columnLabels={title:'Opportunity',setup:'Setup',year:'Year 1 net',roi:'ROI',pay:'Payback',days:'Time',effort:'Difficulty'};
-const detail=$('#reportDetail'),contentsDialog=$('#planContents');
-let section='finding';
-const reportData=examples.map((d,i)=>({...d,annual:12*d.gross,running:d.monthly,...results(i)}));
-function compareBy({key,direction}){
- return (a,b)=>{
-  const diff=key==='title'?a.title.localeCompare(b.title):a[key]-b[key];
-  return direction*diff||b.year-a.year
- }
-}
-function toggleSort(sort,key){
- sort.direction=key===sort.key?-sort.direction:['year','annual','roi'].includes(key)?-1:1;
- sort.key=key
-}
-function openPanel(dialog,origin){
- const r=origin.getBoundingClientRect();
- dialog.showModal();
- dialog.scrollTop=0;
- if(motion.matches)return;
- const box=dialog.getBoundingClientRect();
- const x=r.left+r.width/2-box.left-box.width/2,y=r.top+r.height/2-box.top-box.height/2;
- dialog.animate([{opacity:0,transform:'translate('+x*.48+'px,'+y*.66+'px) scale(.74)'},{opacity:1,transform:'none'}],{duration:365,easing:'cubic-bezier(.17,.84,.26,1)'})
-}
-function metric(label,value){return '<div><dt>'+label+'</dt><dd>'+value+'</dd></div>'}
-function reportText(label,copy){return '<div><h3>'+label+'</h3><p>'+copy+'</p></div>'}
-
-// Illustrative assumptions used by the sample report, never the client's own records.
-const drivers={
- licence:{existing:true,hours:6,work:'Audit access, transfer files and remove spare seats',costs:'The supplier includes usage reports in the current subscription.',time:'One day to confirm the accounts and one to transfer files and update billing.',difficulty:'An administrator can make the change in the existing portal once access is checked.'},
- invoice:{existing:true,hours:10,work:'Match job records, check exceptions and set up a weekly review',costs:'Two hours of finance review at £30 per hour each month.',time:'Two days to match records and three to test exceptions with finance.',difficulty:'Finance can compare two existing exports in a spreadsheet and approve each correction.'},
- copy:{existing:false,hours:5,work:'Map the order fields and test the connection',costs:'A £75 connector subscription plus £25 for monthly checks.',time:'Three days to map fields, four to connect systems and three to test the import.',difficulty:'Two systems need to exchange data. The team must test duplicate orders and missing fields.'},
- quote:{existing:true,hours:15,work:'Configure reminders, assign owners and test the sales workflow',costs:'Three hours of follow-up work at £25 per hour each month.',time:'One day to review quotes, one to set reminders and one to test with the sales team.',difficulty:'The sales system already supports reminders. The team needs to agree who follows up.'},
- calendar:{existing:false,hours:24,work:'Connect the diary to messaging and test booking changes',costs:'An £80 messaging subscription plus £40 for expected monthly usage.',time:'Five days for the diary connection, five for messages and five for booking tests.',difficulty:'The diary and messaging service must stay in sync. A failed update could double-book a visit.'}
-};
-const measures={
- annual:{name:'Annual benefit',description:'The value of 12 months of extra profit or savings, before setup and running costs.',math:(d,a)=>[[d.basis,pounds(d.gross)],[pounds(d.gross)+' a month × 12',pounds(d.annual)]]},
- setup:{name:'Setup cost',description:'The one-off cost to prepare and launch the change. We use an illustrative rate of £50 per hour.',math:(d,a)=>[[a.work,a.hours+' hours'],[a.hours+' hours × £50',pounds(d.setup)]]},
- running:{name:'Monthly cost',description:'The extra cost of keeping the change running, including any extra staff time, subscriptions and usage fees.',math:(d,a)=>[[a.costs,pounds(d.running)+' / month'],[pounds(d.running)+' × 12 months',pounds(12*d.running)+' / year']]},
- year:{name:'Year 1 net',description:'The annual benefit less the one-off setup and a year of running costs.',math:d=>[['Annual benefit',pounds(d.annual)],['Setup cost','− '+pounds(d.setup)],['12 months × '+pounds(d.running),'− '+pounds(d.running*12)],['Net gain in year one',pounds(d.year)]]},
- roi:{name:'Year 1 ROI',description:'Return on investment is the net gain divided by everything spent on this change in year one. We round to the nearest whole percent.',math:d=>[['Setup + 12 months of running costs',pounds(d.totalCost)],[pounds(d.annual)+' benefit − '+pounds(d.totalCost)+' costs',pounds(d.year)],[pounds(d.year)+' ÷ '+pounds(d.totalCost)+' × 100',fmt(d.roi)+'%']]},
- pay:{name:'Payback',description:'How long it takes to earn back the setup cost after launch. We divide setup by the monthly benefit left after running costs and round up to a tenth of a month.',math:d=>[['Monthly benefit',pounds(d.gross)],['Monthly running cost',pounds(d.running)],['Monthly net benefit',pounds(d.monthly)],[d.monthly>0?pounds(d.setup)+' ÷ '+pounds(d.monthly):'Costs cover the benefit',payback(d.pay)]]},
- effort:{name:'Difficulty',description:'We assess how many systems and teams need to change and what could go wrong. Low means a simple configuration or process change, medium involves connecting systems, and high calls for coordinated testing across workflows.',math:(d,a)=>[[a.difficulty,rating(d)]]},
- days:{name:'Time to launch',description:'The estimated working days from starting the change to launching a first test. This includes handovers and checks. The time spent measuring results comes afterwards.',math:(d,a)=>[[a.time,duration(d)]]}
-};
-const fullReport=$('#fullReport'),measureDialog=$('#measureDialog'),filters=$('#reportFilters');
-const fullHeaders=$('#fullHeaders'),fullRows=$('#fullRows'),quick=$('#quickOnly'),existing=$('#existingOnly');
-const dept=$('#deptFilter'),budget=$('#budgetFilter'),difficulty=$('#effortFilter');
-const expandedFields=['title','annual','setup','running','year','roi','pay','effort','days'];
-const fullLabels={...columnLabels,annual:'Annual benefit',setup:'Setup cost',running:'Monthly cost',days:'Time to launch'};
-const fullSort={key:'year',direction:-1};
-let filtered=[];
-const tableValue=(d,key)=>({
- annual:pounds(d.annual),setup:pounds(d.setup),running:pounds(d.running),year:pounds(d.year),
- roi:fmt(d.roi)+'%',pay:payback(d.pay,true),effort:rating(d),days:duration(d)
-})[key];
-const isOn=b=>b.getAttribute('aria-pressed')==='true';
-const quickWin=d=>d.effort===1&&d.days<=5&&d.setup<=500;
-[...new Set(reportData.map(d=>d.team))].sort().forEach(team=>dept.add(new Option(team,team)));
-fullHeaders.innerHTML=expandedFields.map(key=>{
- const help=key==='title'?'':'<button class="explainColumn" data-measure="'+key+'" aria-label="How we assess '+measures[key].name+'" aria-haspopup="dialog" title="How we assess '+measures[key].name+'"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke-width="1.45"/><path d="M10 9v5M10 6v.2"/></svg></button>';
- return '<th scope="col"><div class="fullCell"><button class="sortFull" data-field="'+key+'"><span>'+fullLabels[key]+'</span><svg aria-hidden="true" viewBox="0 0 14 14"><path/></svg></button>'+help+'</div></th>'
-}).join('');
-function drawComparison(animate=true){
- const last=new Map([...fullRows.rows].map(r=>[r.dataset.id,r.getBoundingClientRect().top]));
- const {key,direction}=fullSort;
- filtered=reportData.filter(d=>
-  (!dept.value||d.team===dept.value)&&(!budget.value||d.setup<=+budget.value)&&(!difficulty.value||d.effort===+difficulty.value)&&
-  (!isOn(quick)||quickWin(d))&&(!isOn(existing)||drivers[d.icon].existing)
- ).sort(compareBy(fullSort));
- for(const th of fullHeaders.cells){
-  const active=th.querySelector('[data-field]').dataset.field===key;
-  th.setAttribute('aria-sort',active?(direction===1?'ascending':'descending'):'none');
-  th.querySelector('path').setAttribute('d',active?(direction===1?'M3 8l4-4 4 4':'M3 5l4 4 4-4'):'M4 5l3-3 3 3M4 9l3 3 3-3')
- }
- for(const sel of [dept,budget,difficulty])sel.classList.toggle('applied',!!sel.value);
- $('#resetReport').disabled=!(isOn(quick)||isOn(existing)||dept.value||budget.value||difficulty.value);
- $('#matchCount').textContent=filtered.length+' of '+reportData.length+' opportunities';
- $('#noMatches').hidden=!!filtered.length;
- $('#filterNote').textContent=[isOn(quick)?'Quick wins take up to 5 days, cost £500 or less to set up and have low difficulty.':'',isOn(existing)?'These changes use software you already have.':'','Illustrative figures cover 12 months from launch and exclude the audit fee.'].filter(Boolean).join(' ');
- fullRows.innerHTML=filtered.map(d=>{
-  const name='<button class="fullName" aria-haspopup="dialog"><span class="reportGlyph"><svg aria-hidden="true" viewBox="0 0 24 24">'+reportIcons[d.icon]+'</svg></span><span>'+d.title+'<small>'+d.team+'</small></span></button>';
-  const vals=expandedFields.slice(1).map(k=>{
-   const value=tableValue(d,k);
-   return '<td><button data-measure="'+k+'" aria-label="'+d.title+', '+measures[k].name+', '+value+'. Show explanation" aria-haspopup="dialog"><span>'+value+'</span></button></td>'
-  }).join('');
-  return '<tr data-id="'+d.k+'"><th scope="row">'+name+'</th>'+vals+'</tr>'
- }).join('');
- if(animate&&!motion.matches)for(const r of fullRows.rows){
-  const y=last.get(r.dataset.id);
-  if(y!==undefined)r.animate([{transform:'translateY('+(y-r.getBoundingClientRect().top)+'px)'},{transform:'none'}],{duration:280,easing:'ease-out'})
- }
-}
-for(const b of [existing,quick])b.onclick=()=>{b.setAttribute('aria-pressed',String(!isOn(b)));drawComparison()};
-filters.onchange=()=>drawComparison();
-filters.onreset=e=>{
- e.preventDefault();
- for(const b of [existing,quick])b.setAttribute('aria-pressed','false');
- for(const s of [dept,budget,difficulty])s.value='';
- drawComparison(false);
- quick.focus({preventScroll:true})
-};
-$('#clearEmpty').onclick=()=>filters.reset();
-drawComparison(false);
-$('#closeMeasure').onclick=()=>measureDialog.close();
-function explainMeasure(key,d,origin){
- const m=measures[key];
- const intro='<h2 id="measureName">'+m.name+'</h2><p>'+m.description+'</p>';
- if(!d){
-  $('#measureBody').innerHTML=intro;
-  return openPanel(measureDialog,origin)
- }
- const a=drivers[d.icon];
- const lines=m.math(d,a).map(([label,value])=>metric(label,value)).join('');
- const financial=['annual','year','roi','pay'].includes(key);
- const source=financial
-  ?'<p class="metricEvidence"><b>Assumption</b> · '+(key==='annual'?'':d.basis+' = '+pounds(d.gross)+' a month. ')+d.caveat+'</p><p class="metricEvidence"><b>Example evidence</b> · '+d.source+'.</p>'
-  :'<p class="metricEvidence"><b>Illustrative assumption</b> · '+(key==='running'||key==='setup'?'Confirm the rates and scope with the supplier and '+d.team+' team before committing.':'Review the estimate with the '+d.owner.toLowerCase()+' before starting.')+'</p>';
- $('#measureBody').innerHTML=intro+
-  '<div class="measureMath"><h3>'+d.title+'</h3><dl class="ledger">'+lines+'</dl></div>'+source+
-  '<button id="toOpportunity" class="textLink">View opportunity '+arrow+'</button>';
- $('#toOpportunity').onclick=()=>{
-  measureDialog.close();
-  const button=fullRows.querySelector('[data-id="'+d.k+'"] .fullName');
-  openOpportunity(d.k,button,financial||key==='running'||key==='setup'?'numbers':'build')
- };
- origin.focus({preventScroll:true});
- openPanel(measureDialog,origin)
-}
-fullHeaders.onclick=e=>{
- const b=e.target.closest('button');if(!b)return;
- if(b.dataset.measure)return explainMeasure(b.dataset.measure,filtered[0],b);
- toggleSort(fullSort,b.dataset.field);
- drawComparison()
-};
-fullRows.onclick=e=>{
- const b=e.target.closest('button');if(!b)return;
- const id=+b.closest('tr').dataset.id;
- if(b.dataset.measure)explainMeasure(b.dataset.measure,reportData[id],b);
- else openOpportunity(id,b,'finding')
-};
-
-// Local sample report. Editable scenarios and shortlists stay in this tab.
-const detailBody=$('#detailBody'), savedCases=new Set(), caseModels=new Map();
-const caseTabs=$$('#reportDetail [data-section]');
-const caseIcons={
- person:'<circle cx="12" cy="7.5" r="4"/><path d="M4 21v-2a8 6 0 0 1 16 0v2"/>',
- record:'<path d="M5 3h10l4 4v14H5zM14 3v5h5M9 12h6M9 16h5"/>',
- research:'<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M6 10h8M10 6v8"/>'
-};
-function caseGlyph(id){
- return '<svg viewBox="0 0 24 24" aria-hidden="true">'+(reportIcons[id]||caseIcons[id])+'</svg>'
-}
-function caseLink(key,label){
- return '<button class="caseLink" data-show="'+key+'">'+label+arrow+'</button>'
-}
-function caseList(rows,cls='caseList'){
- return '<dl class="'+cls+'">'+rows.map(([name,value])=>metric(name,value)).join('')+'</dl>'
-}
-function caseDisclosure(title,copy,extra=''){
- return '<details class="caseMore"><summary>'+title+'</summary>'+copy+extra+'</details>'
-}
-function caseFlow(d,changed=false){
- const steps=changed?d.after:d.before;
- return '<ol class="caseFlow '+(changed?'improved':'')+'">'+steps.map((s,i)=>
-  '<li'+(i===d.gap?' class="critical"':'')+'><span>'+no(i+1)+'</span><b>'+s+'</b>'+(i===steps.length-1?'':arrow)+'</li>'
- ).join('')+'</ol>'
-}
-function casePath(d,changed=false){
- return '<div class="casePath"><div class="row"><h3>'+(changed?'Proposed process':'Current process')+'</h3>'+
-  caseLink(changed?'build':'solution',changed?'Implementation plan':'See the proposed change')+'</div>'+caseFlow(d,changed)+'</div>'
-}
-function modelAt(k){
- return caseModels.get(k)||{...examples[k],scenario:'Expected'}
-}
-function valuePlot(d,v,showLink=false){
- const low=Math.min(-d.setup,v.year),high=Math.max(0,v.year);
- const level=n=>12+96*(high-n)/(high-low||1);
- const zero=level(0),start=level(-d.setup),end=level(v.year);
- const breakEven=v.pay>0&&v.pay<12?'<circle cx="'+(8+304*v.pay/12)+'" cy="'+zero+'" r="4.2" fill="#08183c" stroke="currentColor" stroke-width="2.5"/>':'';
- return '<div class="casePlot"><div class="plotLabel"><span>Year 1 net '+(v.year<0?'loss':'gain')+'</span><small>'+d.scenario+'</small></div><strong>'+pounds(v.year)+'</strong>'+
-  '<svg class="profitPath" viewBox="0 0 320 120" role="img" aria-label="Projected net gain starts at '+pounds(-d.setup)+' and reaches '+pounds(v.year)+' after 12 months.">'+
-  '<defs><linearGradient id="profitFill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="currentColor" stop-opacity=".28"/><stop offset="1" stop-color="currentColor" stop-opacity=".015"/></linearGradient></defs>'+
-  '<path d="M8 '+start+' L312 '+end+' V'+zero+' H8Z" fill="url(#profitFill)"/>'+
-  '<path d="M8 '+zero+'H312" stroke="#b6d0fe" stroke-opacity=".55" stroke-dasharray="4 4"/>'+
-  '<path class="profitStroke" pathLength="1" d="M8 '+start+'L312 '+end+'" fill="none" stroke="currentColor" stroke-width="3"/>'+
-  '<circle cx="8" cy="'+start+'" r="3.5" fill="currentColor"/><circle cx="312" cy="'+end+'" r="4.4" fill="currentColor"/>'+breakEven+'</svg>'+
-  '<div class="plotAxis"><span>Setup '+pounds(-d.setup)+'</span><span>Month 12</span></div>'+
-  caseList([['Year 1 ROI',v.totalCost?fmt(v.roi)+'%':'No cost'],['Payback',d.setup?payback(v.pay):v.monthly>=0?'Immediate':'No payback']],'plotNums')+
-  (showLink?caseLink('numbers','Test the figures'):'')+'</div>'
-}
-function caseFinding(d){
- const m=modelAt(choice);
- return '<div class="caseSplit"><div class="caseIntro"><h3 class="caseHeadline">'+d.headline+'</h3><p>'+d.sample+'</p>'+
-  caseLink('evidence','Explore the evidence')+
-  reportText('Why it happens',d.cause)+reportText('What we recommend',d.action)+'</div>'+
-  valuePlot(m,results(choice,m),true)+'</div>'+casePath(d)
-}
-function caseEvidence(d){
- const items=[...d.voices,...d.records,d.ref];
- const row=(item,i)=>{
-  const kind=i<2?'person':i<4?'record':'research';
-  const label=i<2?item[1]+' · Questionnaire':i<4?item[1]:'Supplier guidance';
-  return '<button data-proof="'+i+'" aria-controls="proofText" aria-pressed="'+(i===0)+'"><span class="reportGlyph">'+caseGlyph(kind)+'</span><span><b>'+item[0]+'</b><small>'+label+'</small></span>'+arrow+'</button>'
- };
- return '<div class="proofIntro"><h3>Sources behind this finding</h3><p>Staff responses and records are illustrative.</p></div>'+
- '<div class="proofGrid"><div class="proofList" role="group" aria-label="Evidence sources">'+items.map(row).join('')+'</div>'+
- '<div id="proofText" aria-live="polite">'+proofText(d,0)+'</div></div>'+
- '<div class="casePair">'+reportText('What the sources tell us',d.synthesis)+reportText('What we still need to verify',d.verify)+'</div>'
-}
-function proofText(d,i){
- let body;
- if(i<2){
-  const [role,team,answer,insight]=d.voices[i];
-  body='<b class="proofKicker">'+role+' · '+team+'</b><p>'+d.questions[i]+'</p><blockquote>“'+answer+'”</blockquote><p class="insight">'+insight+'</p>'
- }else if(i<4){
-  const [source,ref,fact]=d.records[i-2];
-  body='<b class="proofKicker">'+source+' · '+ref+'</b><p class="sourceFact">'+fact+'</p>'+caseList(d.samples[i-2])
- }else{
-  body='<b class="proofKicker">Supplier guidance · '+d.ref[0]+'</b><h3>'+d.ref[1]+'</h3><p>'+d.ref[2]+'</p><a href="'+d.url+'" class="caseLink" target="_blank" rel="noopener noreferrer">Open supplier guidance ↗</a><p class="insight">Use this to check technical feasibility. To measure the return, use your own baseline. '+d.test+'</p>'
- }
- return '<div class="detailIn proofPage">'+body+'</div>'
-}
-function caseSolution(d){
- return '<div class="row"><h3>Today</h3>'+caseLink('build','Implementation plan')+'</div>'+caseFlow(d)+'<h3>With the change</h3>'+caseFlow(d,true)+
- '<div class="casePair recommendation">'+reportText('Recommended approach',d.solution)+reportText('Why this approach',d.why)+'</div>'+
- '<div class="casePair">'+reportText('Lower-cost option',d.alternative)+reportText('Trade-off',d.tradeoff)+'</div>'
-}
-function caseBuild(d){
- const a=drivers[d.icon];
- return caseList([['Owner',d.owner],['Setup estimate',pounds(d.setup)],['Time to pilot',duration(d)],['Difficulty',rating(d)]],'caseStats')+
- '<div class="buildGrid"><div><h3>Rollout plan</h3><ol class="deliverySteps">'+d.steps.map((s,i)=>'<li><b>'+no(i+1)+'</b><p>'+s+'</p></li>').join('')+'</ol></div>'+
- '<div class="caseAside">'+reportText('What you’ll need',d.handoff+'.')+reportText('Time and resources',a.time+' Allow '+a.hours+' hours of work.')+reportText('Safeguard',d.risk)+'</div></div>'+
- caseDisclosure('Implementation specification',caseList(d.spec,'specs'),caseLink('success','See how to measure success'))
-}
-function caseSuccess(d){
- return '<div class="reviewLead"><div><span>Review point</span><h3>'+d.review+'</h3></div><p>'+d.decision+'</p></div>'+
- '<table class="caseKPIs"><thead><tr><th>Measure</th><th>Baseline</th><th>Target</th><th>How to check</th></tr></thead><tbody>'+d.kpis.map(row=>'<tr><th scope="row">'+row[0]+'</th>'+row.slice(1).map((x,i)=>'<td data-name="'+['Baseline','Target','How to check'][i]+'">'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>'+
- '<div class="casePair"><div><h3>Comparison</h3><p>'+d.test+'</p>'+caseLink('numbers','Review financial assumptions')+'</div>'+reportText('Before rolling out',d.verify)+'</div>'
-}
-// Each opportunity has its own forecast. Source figures in the table never change.
-const caseScenarios=['Conservative','Expected','Optimistic'];
-function setScenario(scenario){
- const d=examples[choice],m={...d,scenario};
- if(scenario==='Conservative')m.volume/=2;
- if(scenario==='Optimistic'){
-  if(d.volume<d.cap)m.volume++;
-  else m.setup*=.8
- }
- if(scenario==='Expected')caseModels.delete(choice);
- else caseModels.set(choice,{...m,gross:m.volume*m.rate})
-}
-function scenarioHint(d,m){
- if(m.scenario==='Conservative')return 'Half the expected monthly benefit, with the same costs. Fractions represent averages over a year.';
- if(m.scenario==='Optimistic')return d.volume<d.cap?'One more '+(d.icon==='quote'?'order':'completed visit')+' each month than expected, with the same costs.':'Same benefit, with 20% less setup work if existing tools are ready.';
- if(m.scenario==='Custom')return 'Your inputs apply to this example and shortlist only. Choose Expected to restore the report figures.';
- return d.basis+' per month.'
-}
-function caseFinance(d){
- const m=modelAt(choice);
- const fields=[['volume',d.unit+' / month (0–'+d.cap+')',d.cap],['rate',d.price+' (£)',100000],['setup','One-off setup (£)',1000000],['monthly','Running cost / month (£)',100000]];
- return '<div class="caseSplit"><div><div class="switcher" aria-label="Scenario" role="group">'+
-  caseScenarios.map(x=>'<button data-preset="'+x+'" aria-pressed="'+(x===m.scenario)+'">'+x+'</button>').join('')+'</div>'+
-  '<p id="caseAssumption">'+scenarioHint(d,m)+'</p>'+
-  '<div class="caseFields">'+fields.map(([k,label,max])=>'<label>'+label+'<input type="number" min="0" max="'+max+'" step="0.01" inputmode="decimal" data-amount="'+k+'" value="'+m[k]+'"></label>').join('')+'</div>'+
-  '<div id="caseLedger"></div></div><div class="plotCol"><div id="caseValue" aria-live="polite"></div><p>'+d.caveat+'</p></div></div>'+
-  caseDisclosure('How we calculated the figures','<div id="formula"></div>')+
-  '<p class="caseNote">Estimates cover 12 months from launch and exclude the audit fee. The comparison table always shows the expected figures.</p>'
-}
-function renderModel(){
- const d=examples[choice],m=modelAt(choice),v=results(choice,m),a=drivers[d.icon];
- $('#caseAssumption').textContent=scenarioHint(d,m);
- $$('#reportDetail [data-preset]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.preset===m.scenario)));
- $('#caseValue').innerHTML=valuePlot(m,v);
- $('#caseLedger').innerHTML=caseList([
-  ['Annual benefit',pounds(v.benefit*12)],['Setup + 12 months of costs',pounds(v.totalCost)],['Year 1 net '+(v.year<0?'loss':'gain'),pounds(v.year)]
- ],'ledger');
- $('#formula').innerHTML=caseList([
-  ['Current impact',d.impact],
-  ['Monthly benefit',m.volume+' × '+pounds(m.rate)+' = '+pounds(v.benefit)+'. '+d.test],
-  ['Year 1 net result',pounds(12*v.benefit)+' − '+pounds(m.setup)+' − (12 × '+pounds(m.monthly)+') = '+pounds(v.year)+'.'],
-  ['Year 1 ROI',v.totalCost?pounds(v.year)+' ÷ '+pounds(v.totalCost)+' × 100 = '+fmt(v.roi)+'% (rounded).':'No costs entered. ROI requires a positive cost.'],
-  ['Payback',m.setup===0?'There is no upfront investment to recover.':v.monthly>0?pounds(m.setup)+' ÷ '+pounds(v.monthly)+' net per month = '+payback(v.pay)+', rounded up to a tenth of a month.':'Monthly benefit does not cover running costs.'],
-  ['Original setup',a.work+'. '+a.hours+' hours × £50 = '+pounds(d.setup)+'.'],
-  ['Original running cost',a.costs]
- ],'specs')+caseLink('evidence','Review the evidence')
-}
-function caseShortlist(){
- const ids=[...savedCases],models=ids.map(modelAt);
- const sum=k=>models.reduce((value,m)=>value+Math.round(m[k]*100),0)/100;
- const total=results(0,{gross:sum('gross'),setup:sum('setup'),monthly:sum('monthly')});
- return '<div class="shortTop"><h3>Your shortlist</h3><button class="caseLink" data-return>Back to opportunity</button></div>'+
- (ids.length?caseList([['Opportunities',ids.length],['Total setup',pounds(sum('setup'))],['Monthly cost',pounds(sum('monthly'))],['Year 1 net '+(total.year<0?'loss':'gain'),pounds(total.year)]],'caseStats')+
- '<div class="chosenRows">'+ids.map((id,i)=>'<div><div><b>'+models[i].title+'</b><p>'+models[i].team+' · '+models[i].scenario+'</p></div><strong>'+pounds(results(id,models[i]).year)+'</strong><button class="caseLink" data-drop="'+id+'">Remove</button></div>').join('')+'</div>'+
- '<p class="caseNote">The total uses the scenarios you chose. It assumes independent benefits over 12 months and excludes the audit fee. Check for overlapping savings before adding them together.</p>':
- '<p>Choose Shortlist on an opportunity to add it here.</p>')+'<p class="caseNote">This sample shortlist lasts until the page reloads. Nothing is sent or approved.</p>'
-}
-function syncSaved(){
- const added=savedCases.has(choice);
- $('#saveCase').setAttribute('aria-pressed',String(added));
- $('#saveCase').setAttribute('aria-label',added?'Remove from shortlist':'Add to shortlist');
- $('#saveCase span').textContent=added?'Shortlisted':'Shortlist';
- $('#viewSaved').hidden=!savedCases.size;
- $('#viewSaved').textContent=viewingSaved?'Close shortlist':'View shortlist ('+savedCases.size+')'
-}
-const reportViews={finding:caseFinding,evidence:caseEvidence,numbers:caseFinance,solution:caseSolution,build:caseBuild,success:caseSuccess};
-let viewingSaved=false;
-function renderDetail(){
- const d=examples[choice];
- $('#detailPrev').disabled=$('#detailNext').disabled=filtered.length<=1;
- $('#detailTitle').textContent=d.title;
- $('#detailTeam').textContent=d.team;
- $('#caseGlyph').innerHTML=caseGlyph(d.icon);
- $('#detailCount').textContent=(filtered.findIndex(item=>item.k===choice)+1)+' / '+filtered.length;
- caseTabs.forEach(b=>b.setAttribute('aria-pressed',String(!viewingSaved&&section===b.dataset.section)));
- syncSaved();
- detailBody.innerHTML='<div class="detailIn">'+(viewingSaved?caseShortlist():reportViews[section](d))+'</div>';
- if(!viewingSaved&&section==='numbers')renderModel();
- detailBody.scrollTop=0
-}
-function openOpportunity(id,origin,tab){
- choice=id;section=tab;viewingSaved=false;
- origin.focus({preventScroll:true});
- renderDetail();
- openPanel(detail,origin.closest('tr'))
-}
-function browseDetail(direction){
- if(filtered.length<=1)return;
- const pos=filtered.findIndex(d=>d.k===choice);
- choice=filtered[(pos+direction+filtered.length)%filtered.length].k;
- viewingSaved=false;
- renderDetail()
-}
-function showCaseTab(name,focus=false){
- section=name;viewingSaved=false;renderDetail();
- if(focus)caseTabs.find(el=>el.dataset.section===section).focus({preventScroll:true})
-}
-$('#detailPrev').onclick=()=>browseDetail(-1);
-$('#detailNext').onclick=()=>browseDetail(1);
-$('#detailClose').onclick=()=>detail.close();
-caseTabs.forEach(button=>button.onclick=()=>showCaseTab(button.dataset.section));
-$('#saveCase').onclick=()=>{
- if(savedCases.has(choice))savedCases.delete(choice);else savedCases.add(choice);
- if(viewingSaved)renderDetail();else syncSaved()
-};
-$('#viewSaved').onclick=()=>{
- viewingSaved=!viewingSaved;
- renderDetail();detailBody.focus({preventScroll:true})
-};
-detailBody.addEventListener('toggle',e=>{
- if(e.target.matches('details[open]'))e.target.scrollIntoView({block:'nearest',behavior:motion.matches?'instant':'smooth'})
-},true);
-detailBody.onclick=e=>{
- const button=e.target.closest('button');
- if(!button)return;
- const {show,proof,preset,drop}=button.dataset;
- if(show)return showCaseTab(show,true);
- if(proof!==undefined){
-  detailBody.querySelectorAll('[data-proof]').forEach(b=>b.setAttribute('aria-pressed',String(button===b)));
-  $('#proofText').innerHTML=proofText(examples[choice],+proof);
-  if(matchMedia('(max-width:720px)').matches)$('#proofText').scrollIntoView({block:'nearest'});
- }else if(preset){
-  setScenario(preset);
-  detailBody.querySelectorAll('[data-amount]').forEach(input=>{input.value=modelAt(choice)[input.dataset.amount];input.removeAttribute('aria-invalid')});
-  renderModel()
- }else if(drop!==undefined){
-  savedCases.delete(+drop);renderDetail();detailBody.focus({preventScroll:true})
- }else if('return' in button.dataset)showCaseTab(section,true)
-};
-detailBody.oninput=e=>{
- const input=e.target;
- if(!input.dataset.amount)return;
- input.setAttribute('aria-invalid',String(!Number.isFinite(input.valueAsNumber)||!input.validity.valid));
- const fields=Array.from(detailBody.querySelectorAll('[data-amount]'));
- if(fields.some(el=>!Number.isFinite(el.valueAsNumber)||!el.validity.valid)){
-  $('#caseAssumption').textContent='Check the highlighted amount or range. Use up to two decimal places. Results show the last valid scenario.';
-  return
- }
- const model={...examples[choice],scenario:'Custom'};
- fields.forEach(el=>model[el.dataset.amount]=Math.round(el.valueAsNumber*100)/100);
- model.gross=Math.round(model.rate*model.volume*100)/100;
- caseModels.set(choice,model);renderModel()
-};
-detailBody.onchange=e=>{
- if(e.target.dataset.amount){
-  detailBody.querySelectorAll('[data-amount]').forEach(el=>{el.value=modelAt(choice)[el.dataset.amount];el.removeAttribute('aria-invalid')});
-  renderModel()
- }
-};
-detail.addEventListener('keydown',e=>{
- if(e.altKey||e.metaKey||e.ctrlKey||e.target.matches('input'))return;
- if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
-  e.preventDefault();browseDetail(e.key==='ArrowLeft'?-1:1)
- }
-});
-
-$('#showContents').onclick=e=>openPanel(contentsDialog,e.currentTarget);
-$('#contentsClose').onclick=()=>contentsDialog.close();
-const planButtons=$$('#planList li>button');
-planButtons.forEach((button,i)=>button.onclick=()=>{
- planButtons.forEach((b,k)=>{
-  b.setAttribute('aria-expanded',String(i===k));
-  b.nextElementSibling.inert=i!==k
- })
-});
 
 const closePanel=$('#closePanel'),booking=$('#calendar');
 const closeFrames=$$('#closePanel [data-frame]');
@@ -4309,12 +2629,42 @@ function showWalkthrough(slide,index,transition){
   {duration:300,easing:'cubic-bezier(.2,.72,.2,1)'});
 }
 const planSlide=$('#control'),planHeading=$('#planHeading'),planMeta=$('.planMeta');
-planSlide.addEventListener('click',e=>{
- if(current===3&&frameIndex===0&&!e.target.closest('button,a,select'))advance(1)
+const reportNotes=$('#reportNotes'),reportMarks=$$('#fullTable [data-ink]');
+// Size the pen strokes to the text, so the same ink follows the values on narrow screens.
+const penLoops=[
+ 'M71 15 C52 5 14 11 5 41 C-4 73 24 96 54 94 C84 92 104 66 95 34 C85 0 48 -6 19 17',
+ 'M65 12 C43 5 5 15 4 50 C2 84 38 100 68 89 C96 80 105 42 87 22 C70 2 41 1 24 20',
+ 'M81 25 C59 1 17 9 6 35 C-7 72 25 98 60 92 C87 88 103 63 94 30 C86 5 54 0 34 7'
+];
+reportMarks.forEach((mark,i)=>{
+ const underline=mark.closest('th');
+ const path=underline?'M2 66 Q38 19 97 48':penLoops[(i-1)%penLoops.length];
+ const tilt=underline?-1:(i%2?-6:4);
+ mark.insertAdjacentHTML('beforeend','<svg class="inkStroke" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" style="transform:rotate('+tilt+'deg)"><path pathLength="1" d="'+path+'"/></svg>');
+});
+function annotateReport(frames,index){
+ const reportVisible=index>0;
+ planSlide.classList.toggle('showReport',reportVisible);
+ planMeta.hidden=reportNotes.hidden=frames[1].hidden=!reportVisible;
+ let delay=.28;
+ for(const mark of reportMarks){
+  const at=frames.findIndex(frame=>frame.dataset.frame===mark.dataset.ink);
+  const underline=mark.closest('th');
+  const active=at>=0&&(underline?index>=at:index===at);
+  mark.classList.toggle('currentInk',active);
+  mark.classList.toggle('previousInk',at>=0&&!active&&at<index);
+  if(active&&!underline){
+   mark.style.setProperty('--delay',delay+'s');
+   delay+=.35;
+  }
+ }
+}
+planSlide.addEventListener('click',()=>{
+ if(current===3&&frameIndex===0&&window.getSelection().isCollapsed)advance(1)
 });
 function showFrame(index,transition=false){
  const frames=sequences[current],plan=slides[current]===planSlide;
- const animate=plan&&transition&&!motion.matches;
+ const animate=plan&&transition&&!motion.matches&&((index===0)!==(frameIndex===0));
  const start=animate?planHeading.getBoundingClientRect():null;
  if(walkthroughs.has(slides[current]))showWalkthrough(slides[current],index,transition);
  else frames.forEach((frame,i)=>{frame.hidden=i!==index});
@@ -4322,18 +2672,17 @@ function showFrame(index,transition=false){
  document.body.className=frames[index].dataset.style||slides[current].dataset.style||'';
  $('main').scrollTop=0;
  if(!plan)return;
- planSlide.classList.toggle('showReport',index===1);
- planMeta.hidden=index===0;
- for(const el of [planHeading,planMeta,...frames])el.getAnimations().forEach(a=>a.cancel());
+ annotateReport(frames,index);
  if(!animate)return;
- // Measure the real type at each size, so that the same heading lands on its baseline at any viewport.
+ for(const el of [planHeading,planMeta,frames[0],frames[1]])el.getAnimations().forEach(a=>a.cancel());
+ // Move the heading only between the cover and report. Subsequent clicks draw on the same table.
  const end=planHeading.getBoundingClientRect();
  const offset='translate('+(start.left-end.left)+'px,'+(start.top-end.top)+'px) scale('+(start.width/end.width)+')';
  planHeading.animate([{transform:offset},{transform:'none'}],{duration:660,easing:'cubic-bezier(.22,.75,.16,1)'});
- const arriving=index===1?[planMeta,fullReport]:[frames[0]];
+ const arriving=index>0?[planMeta,frames[1]]:[frames[0]];
  for(const el of arriving){
   el.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],
-   {delay:el===planMeta?395:index===1?300:215,duration:365,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'})
+   {delay:el===planMeta?395:index>0?300:215,duration:365,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'})
  }
 }
 const activeDialog=()=>$('dialog[open]');
@@ -4351,13 +2700,14 @@ function progress(){
             finished?'Return to first section':closing>=0?'Reveal the '+closeFrames[closing+1].dataset.cue:
             frames[frameIndex+1]===closeFrames[0]?'Return to the offer':
             walkthrough?'Next · '+(stepLabel(frames[frameIndex+1])||slides[current+1].dataset.title):
-            current===3&&frameIndex===0?'Show sample report':frameIndex<frames.length-1?'Reveal next part of '+part:
-            current===3?'Next · Our methodology':nextCue?'Next · '+nextCue.label:method?'Next · '+slides[current+1].dataset.title:'Next slide';
+            current===3?'Next · '+(frames[frameIndex+1]?.dataset.cue||slides[current+1].dataset.title):
+            frameIndex<frames.length-1?'Reveal next part of '+part:nextCue?'Next · '+nextCue.label:method?'Next · '+slides[current+1].dataset.title:'Next slide';
  $('#next').setAttribute('aria-label',next);$('#next').title=next;
  const previous=slides[current]===guaranteeSlide&&frameIndex===0?'Back to the upfront fee':
                 closing>0?'Back to the '+closeFrames[closing-1].dataset.cue:closing===0?'Back to next steps':
                 walkthrough&&frameIndex>0?'Back to '+(stepLabel(frames[frameIndex-1])||slides[current].dataset.title):
-                current===3&&frameIndex===1?'Back to What you’ll get':frames.length&&frameIndex>0?'Previous part of '+part:prevCue?'Back to '+prevCue.label:current===5?'Back to Recommendations':'Previous slide';
+                current===3&&frameIndex>0?'Back to '+frames[frameIndex-1].dataset.cue:
+                frames.length&&frameIndex>0?'Previous part of '+part:prevCue?'Back to '+prevCue.label:current===5?'Back to Recommendations':'Previous slide';
  $('#prev').setAttribute('aria-label',previous);
  const tag=frames.length?frames[frameIndex].dataset.frame:method?methodFrames[methodIndex].tag:slides[current].id;
  if(location.hash||current!==0){try{history.replaceState(null,'','#'+tag)}catch{}}
@@ -4447,7 +2797,7 @@ $('#bookForm').onsubmit=e=>{
  setTimeout(()=>URL.revokeObjectURL(file),10000);
  $('#eventStatus').textContent='Open the downloaded event to add attendees. No invitations have been sent.'
 };
-[$('#info'),booking,setup,detail,contentsDialog,measureDialog].forEach(d=>d.addEventListener('click',e=>{
+[$('#info'),booking,setup].forEach(d=>d.addEventListener('click',e=>{
  if(e.target!==d)return;
  const r=d.getBoundingClientRect();
  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()
@@ -4497,6 +2847,7 @@ document.addEventListener('keydown',e=>{
  if(k==='m'){menu();return}
  if(e.key==='Escape'){if(deck.classList.contains('present'))full.click();return}
  if(k==='f'){full.click();return}
+ if(k==='r'&&current===3&&frameIndex>0){showFrame(1);progress();return}
  if(k==='r'&&current===4){renderMethod(methodIndex,true);return}
  if(k==='r'&&walkthroughs.has(slides[current])){
   const frames=sequences[current];
@@ -4510,7 +2861,7 @@ document.addEventListener('keydown',e=>{
 });
 let touch;
 document.addEventListener('touchstart',e=>{
- const blocked=e.target.closest('button,a,input,select,dialog,.fullScroll,.inspect')&&!e.target.closest('#oak-plan .taps button');
+ const blocked=e.target.closest('button,a,input,select,dialog,.inspect')&&!e.target.closest('#oak-plan .taps button');
  touch=e.touches.length===1&&!blocked?e.touches[0]:null;
 },{passive:true});
 document.addEventListener('touchcancel',()=>{touch=null},{passive:true});
