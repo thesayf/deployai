@@ -234,7 +234,6 @@ main{grid-template-rows:minmax(min-content,1fr);overflow-x:hidden;scrollbar-widt
 #offer .offerItems strong{font-weight:450;color:#526079}
 #offer .offerItems li.active strong{font-weight:650;color:var(--ink)}
 #offer .offerItems li:not(.active) span{display:none}
-#offer .ranking li.active span{display:block;margin-top:.12em}
 #offer .methodLine button{color:#526079}
 #offer .methodLine button:hover{color:var(--blue)}
 #deck.present.rest:has(:is(#offer,#guarantee):not([hidden])) .mark:not(:focus){opacity:0;pointer-events:none}
@@ -1174,29 +1173,28 @@ body.mapping #deck #method.slide{display:block;min-height:0;padding:0}
       <h2>A one-hour kick-off with you</h2>
       <p>You tell us about your goals and put us in touch with the people who know the work best.</p>
     </li>
-    <li class="methodLine" data-frame="offer-opportunities" hidden>
-      <h2>We look for opportunities</h2>
-      <p data-frame="offer-look-for" hidden>What we look for</p>
+    <li class="methodLine" data-frame="offer-opportunities" data-summary="We look for opportunities" hidden>
+      <h2>We look for ways to…</h2>
       <ol class="offerItems" aria-live="polite">
-        <li data-frame="offer-revenue"><strong>Grow revenue</strong><span> by spotting when customers are ready to reorder.</span></li>
-        <li data-frame="offer-costs"><strong>Cut costs</strong><span> by flagging unused software licences.</span></li>
-        <li data-frame="offer-sales"><strong>Recover missed sales</strong><span> by following up on unanswered quotes.</span></li>
-        <li data-frame="offer-productivity"><strong>Boost productivity</strong><span> by automating order entry.</span></li>
-        <li data-frame="offer-waste"><strong>Reduce waste</strong><span> by matching stock orders to forecast demand.</span></li>
+        <li data-frame="offer-revenue"><strong>increase revenue</strong><span> by reminding customers when it’s time to reorder.</span></li>
+        <li data-frame="offer-costs"><strong>cut costs</strong><span> by spotting software licences you no longer use.</span></li>
+        <li data-frame="offer-sales"><strong>win more work</strong><span> by following up on unanswered quotes.</span></li>
+        <li data-frame="offer-productivity"><strong>save your team time</strong><span> by automating order entry.</span></li>
+        <li data-frame="offer-waste"><strong>reduce waste</strong><span> by matching stock orders to expected demand.</span></li>
       </ol>
     </li>
-    <li class="methodLine" hidden>
-      <h2>We rank every opportunity</h2>
-      <p>We look for the best return on your time and money.</p>
-      <ol class="offerItems ranking" aria-live="polite">
-        <li data-frame="offer-plan"><strong>Cost</strong> <span>What will it cost to set up and run?</span></li>
-        <li data-frame="offer-return"><strong>Expected return</strong> <span>How much could you gain in year one after costs?</span></li>
-        <li data-frame="offer-payback"><strong>Payback time</strong> <span>How soon could it pay for itself?</span></li>
-        <li data-frame="offer-effort"><strong>Implementation effort</strong> <span>How much time will your team need?</span></li>
+    <li class="methodLine" data-frame="offer-plan" data-summary="We rank each one" hidden>
+      <h2>We rank each opportunity by…</h2>
+      <ol class="offerItems" aria-live="polite">
+        <li data-frame="offer-setup"><strong>what it costs</strong><span> to set up and run.</span></li>
+        <li data-frame="offer-return"><strong>how much you could gain</strong><span> in year one, after costs.</span></li>
+        <li data-frame="offer-payback"><strong>how soon it could pay for itself</strong><span>.</span></li>
+        <li data-frame="offer-effort"><strong>how much time your team needs</strong><span> to set it up.</span></li>
       </ol>
     </li>
     <li class="methodLine" data-frame="offer-choice" hidden>
-      <h2>You choose only the opportunities you want to pursue</h2>
+      <h2>You decide…</h2>
+      <p data-frame="offer-decision" hidden>which ideas to take forward, if any.</p>
     </li>
   </ol>
   <div id="offerFee" data-frame="offer-fee" hidden>
@@ -4207,7 +4205,7 @@ planButtons.forEach((button,i)=>button.onclick=()=>{
 
 const closePanel=$('#closePanel'),booking=$('#calendar');
 const closeFrames=$$('#closePanel [data-frame]');
-const offerSubheading=$('#offer [data-frame="offer-look-for"]');
+const offerDecision=$('#offer [data-frame="offer-decision"]');
 const offerLists=$$('#offer .offerItems').map(list=>[...list.children]);
 const sequences=slides.map(slide=>[...slide.querySelectorAll('[data-frame]')]);
 let frameIndex=0;
@@ -4219,7 +4217,7 @@ for(const slide of $$('.slide.walkthrough')){
  walkthroughs.set(slide,{points,heading,subtitle,lines,words,finale});
 }
 for(const line of $$('.walkthrough .methodLine')){
- const heading=line.querySelector('h2').textContent;
+ const heading=line.dataset.summary||line.querySelector('h2').textContent;
  const back=document.createElement('button');
  back.textContent=heading;
  back.setAttribute('aria-label','Revisit '+heading);
@@ -4292,7 +4290,7 @@ function showWalkthrough(slide,index,transition){
  points.hidden=cover;
  revealLines(lines,count);
  if(slide.id==='offer'){
-  offerSubheading.hidden=index<sequences[current].indexOf(offerSubheading);
+  offerDecision.hidden=frame!==offerDecision;
   for(const items of offerLists)revealLines(items,items.indexOf(frame)+1);
  }
  if(!moving)return;
@@ -4344,12 +4342,7 @@ function progress(){
  const frames=sequences[current],part=current===1?'the offer':'the guarantee';
  const nextCue=method&&methodFrames[methodIndex+1],prevCue=method&&methodFrames[methodIndex-1];
  const walkthrough=walkthroughs.get(slides[current]),closing=closeFrames.indexOf(frames[frameIndex]);
- const stepLabel=frame=>{
-  if(frame===offerSubheading)return frame.textContent;
-  // Only borrow the parent heading when it has no reveal of its own.
-  if(frame?.matches('.methodLine:not([data-frame]) > .offerItems > :first-child'))return frame.closest('.methodLine').querySelector('h2').textContent;
-  return frame?.querySelector('h2, strong')?.textContent;
- };
+ const stepLabel=frame=>frame===offerDecision?frame.textContent:frame?.querySelector('h2, strong')?.textContent;
  const finished=closing===closeFrames.length-1;
  $('#prev').disabled=current===0;
  $('#next').innerHTML=finished?'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 1 1 7M4 3v7h7"/></svg>':arrow;
@@ -4408,7 +4401,8 @@ $('#prev').onclick=()=>advance(-1);
 $('#next').onclick=()=>advance(1);
 $('#reviewOffer').onclick=()=>advance(1);
 function openRoute(){
- const k=location.hash.slice(1).toLowerCase().replace(/^slide-/,'');
+ const route=location.hash.slice(1).toLowerCase().replace(/^slide-/,'');
+ const k=route==='offer-look-for'?'offer-opportunities':route;
  const old={call:5,team:4,cost:3,meetings:5,process:4,methodology:4};
  const n=methodFrames.findIndex(f=>f.tag===k);
  if(k.startsWith('plan-'))return go(3);
