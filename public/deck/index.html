@@ -269,7 +269,7 @@ main{grid-template-rows:minmax(min-content,1fr);overflow-x:hidden;scrollbar-widt
 #method.cover #methodHeading{width:100%;text-align:center}
 #deck #method.cover #methodTitle{font-size:min(10.8vw,19svh,220px);font-weight:300;line-height:1.05;letter-spacing:-.055em;padding:0}
 #method.cover #methodTitle em{letter-spacing:-.045em}
-#methodSubtitle,#effortSubtitle{margin:clamp(20px,4.5svh,54px) auto 0}
+#effortSubtitle{margin:clamp(20px,4.5svh,54px) auto 0}
 #method:not(.explaining) #methodHeading{grid-column:1/-1;animation:frameIn .4s cubic-bezier(.2,.7,.18,1) both}
 #methodIndex svg{width:.9em;height:.9em;stroke-linecap:round;stroke-linejoin:round}
 #deck #method #methodTitle{font-size:min(12.8vw,22svh,263px);line-height:1.03;letter-spacing:-.058em;font-weight:320;white-space:nowrap;transform-origin:0 0;padding-right:.04em}
@@ -529,7 +529,7 @@ main{grid-template-rows:minmax(min-content,1fr);overflow-x:hidden;scrollbar-widt
 .planHead{display:flex;align-items:center;justify-content:center;gap:1.35em}
 #deck #control #planHeading{flex:none;width:max-content;white-space:nowrap;line-height:1.05;
  font-size:min(11.35vw,19svh,228px);letter-spacing:-.055em;transform-origin:top left;position:relative;z-index:1}
-#planSubtitle,#methodSubtitle,#effortSubtitle{text-align:center;font-size:clamp(17px,min(2.4vw,4.45svh),49px);letter-spacing:-.022em;line-height:1.25;text-wrap:balance}
+#planSubtitle,#effortSubtitle{text-align:center;font-size:clamp(17px,min(2.4vw,4.45svh),49px);letter-spacing:-.022em;line-height:1.25;text-wrap:balance}
 #deck #control.showReport{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;
  align-content:center;gap:clamp(16px,5svh,72px) 1em}
 #deck #control.showReport #planHeading{font-size:min(4.2vw,7.2svh,84px)}
@@ -578,7 +578,7 @@ main{grid-template-rows:minmax(min-content,1fr);overflow-x:hidden;scrollbar-widt
 }
 @media(max-width:880px){
  #deck #control #planHeading{font-size:min(12.6vw,18.4svh)}
- #planSubtitle,#methodSubtitle,#effortSubtitle{font-size:clamp(17px,4.8vw,29px)}
+ #planSubtitle,#effortSubtitle{font-size:clamp(17px,4.8vw,29px)}
 }
 @media(max-height:570px) and (orientation:landscape){
  #deck:has(#control:not([hidden])){--bar:clamp(42px,13svh,62px);--foot:clamp(42px,13svh,62px)}
@@ -589,7 +589,7 @@ main{grid-template-rows:minmax(min-content,1fr);overflow-x:hidden;scrollbar-widt
  #fullTable thead th{padding-bottom:.5em}
  #fullTable small{margin-top:.16em}
  #fullReport figcaption{margin-top:.7em}
- #planSubtitle,#methodSubtitle,#effortSubtitle{font-size:clamp(15px,3.6svh,24px)}
+ #planSubtitle,#effortSubtitle{font-size:clamp(15px,3.6svh,24px)}
 }
 @media(max-width:740px){
  #deck #control.showReport{grid-template-columns:1fr;grid-template-rows:auto auto auto;align-content:start;row-gap:.65em;padding-block:1svh}
@@ -613,7 +613,7 @@ main{grid-template-rows:minmax(min-content,1fr);overflow-x:hidden;scrollbar-widt
 }
 @media(max-width:510px){
  #deck #control #planHeading{font-size:12.35vw}
- #planSubtitle,#methodSubtitle,#effortSubtitle{max-width:16em;align-self:center}
+ #planSubtitle,#effortSubtitle{max-width:16em;align-self:center}
 }
 
 /* Methodology animation */
@@ -886,10 +886,9 @@ body.mapping #deck #method.slide{display:block;min-height:0;padding:0}
     </p>
   </div>
 </section>
-<section id="method" class="slide" hidden data-style="dark" data-title="Our methodology" aria-labelledby="methodTitle">
+<section id="method" class="slide" hidden data-style="dark" data-title="How we work" aria-labelledby="methodTitle">
   <div id="methodHeading">
-    <h1 id="methodTitle">Our <em>methodology.</em></h1>
-    <p id="methodSubtitle">How we work out which changes are worth making.</p>
+    <h1 id="methodTitle">How we <em>work.</em></h1>
   </div>
 <div id="oak-plan" aria-live="off" hidden>
 <div class="stage">
@@ -1382,17 +1381,17 @@ const auditScores=[
 ];
 // Each objective has an introduction and three presenter-controlled reveals.
 const methodSteps=['Understand','Diagnose','Research','Calculate','Prioritise'];
-const methodFrames=['Our methodology','Company','People','Processes','Tools','Handoffs','Digital twin','Opportunities','Recommendations']
+const methodSlide=$('#method'),methodMap=$('#oak-plan'),methodMenu=$('#methodIndex');
+const methodFrames=[methodSlide.dataset.title,'Company','People','Processes','Tools','Handoffs','Digital twin','Opportunities','Recommendations']
  .map((label,i)=>({label,tag:i?'method-'+label.toLowerCase().replace(' ','-'):'method'}));
 let methodIndex=0;
-const methodSlide=$('#method'),methodMap=$('#oak-plan'),methodMenu=$('#methodIndex');
 const mapPlayer=createMethodMap(methodMap,()=>{setMethodStep(methodFrames.length-2);progress()});
 function setMethodStep(index){
  methodIndex=index;
  const label=methodFrames[index].label;
  $('#methodCount').textContent=no(index)+' / '+no(methodFrames.length-1);
  $('#methodName').textContent=label;
- methodMenu.setAttribute('aria-label',label+'. Choose a methodology stage or view evidence');
+ methodMenu.setAttribute('aria-label',label+'. Choose a stage or view evidence');
 }
 function renderMethod(index,animate=false){
  const cover=index===0;
@@ -2399,7 +2398,7 @@ methodSlide.addEventListener('click',e=>{
  if(!e.target.closest('button,a,.inspect')&&window.getSelection().isCollapsed)advance(1);
 });
 methodMenu.onclick=()=>{
- auditOpen('Our methodology','How we <em>work.</em>',
+ auditOpen('Choose a stage','How we <em>work.</em>',
    '<div class="mapMenu">'+methodFrames.slice(1).map(({label},i)=>
     '<button data-step="'+(i+1)+'" '+(methodIndex===i+1?'aria-current="step"':'')+'><small>'+no(i+1)+'</small>'+label+'</button>').join('')+'</div>'+
    '<button class="textLink" id="seeExamples">View audit evidence '+arrow+'</button>');
@@ -2407,7 +2406,7 @@ methodMenu.onclick=()=>{
    $('#info').close();renderMethod(Number(btn.dataset.step),true);
  });
  $('#seeExamples').onclick=()=>{
-   auditOpen('Our methodology','Audit <em>evidence.</em>',
+   auditOpen(methodSlide.dataset.title,'Audit <em>evidence.</em>',
     '<div class="methodMenu">'+methodSteps.map((name,i)=>
      '<div><strong>'+name+'</strong><button data-example="'+i+'" aria-label="See the '+name+' example">View example '+arrow+'</button></div>').join('')+'</div>'+
     '<button class="textLink" id="inside">3 AI models · 5 review points '+arrow+'</button>'+
