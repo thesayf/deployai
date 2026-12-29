@@ -1003,11 +1003,11 @@ body.mapping #deck #method.slide{display:block;min-height:0;padding:0}
   </g>
  </g>
  <g>
-   <text class="title">Inside your <tspan>business.</tspan></text>
-   <text class="title">How your team is <tspan>organised.</tspan></text>
-   <text class="title">What each person <tspan>does.</tspan></text>
-   <text class="title">The tools your teams <tspan>use.</tspan></text>
-   <text class="title">How your business <tspan>works.</tspan></text>
+   <text class="title">We ask your team how they <tspan>work.</tspan></text>
+   <text class="title">We map how your business is <tspan>organised.</tspan></text>
+   <text class="title">We identify what each person <tspan>does.</tspan></text>
+   <text class="title">We map the tools your team <tspan>uses.</tspan></text>
+   <text class="title">We trace how work <tspan>flows.</tspan></text>
  </g>
  <g class="survey" aria-hidden="true">
   <g class="exchange"></g>
@@ -1540,7 +1540,8 @@ function createMethodMap(root,onTrace){
    att(board,'viewBox','0 0 '+w+' '+h);board.style.aspectRatio=w+' / '+h;
    const z=phone?.46:.792,ox=phone?-80:720-887*z,oy=(phone?1090:h)-887*z;
    move(house,ox,oy,z);
-   headings.forEach((q,i)=>att(q,'font-size',phone?(i===1?51:55):(i===1?74:76)));
+   const titleSizes=phone?[47,40,44,47,55]:[76,74,76,76,76];
+   headings.forEach((q,i)=>att(q,'font-size',titleSizes[i]));
    names.replaceChildren();tree.replaceChildren();plans.replaceChildren();flow.replaceChildren();
    const members=[],links=[];
    function place(name,role,x,y,height,begin,end,reveal,tier){
@@ -1770,12 +1771,17 @@ function createMethodMap(root,onTrace){
      }
    }
  }
+ function stageTitle(parent,y,lead,em,size){
+   const el=text(parent,lead,layout.w/2,y,size,'caption');
+   make(el,'tspan',{}).textContent=em;
+   return el;
+ }
  function setupTwin(w,h,phone,members){
    hovered=focused='';
    for(const g of [copies,endmap,taps])g.replaceChildren();
    const records=[],byName={};
    const scale=phone?.481:.486;
-   const dx=w*(.5-scale)/2,dy=phone?56:80,finalHeight=phone?870:604;
+   const dx=w*(.5-scale)/2,dy=phone?93:119,finalHeight=phone?907:643;
    const padding=dx/scale;
    // The opaque paper keeps the stationary map readable as its twin slides out from behind it.
    att(backing,'x',-padding-1);att(backing,'y',-dy/scale-1);
@@ -1784,10 +1790,11 @@ function createMethodMap(root,onTrace){
    surface.removeAttribute('class');
    copies.appendChild(surface);
    const portraits=group(copies,'portraits'),replica=group(copies,'replica'),nodes=group(copies,'nodes');
-   const rule=make(endmap,'line',{x1:w/2,x2:w/2,y1:phone?22:32,y2:finalHeight-(phone?20:29),stroke:tint('faint'),'stroke-width':1.8});
+   const headline=stageTitle(endmap,phone?55:72,'We build your ','digital twin.',phone?50:70);
+   const rule=make(endmap,'line',{x1:w/2,x2:w/2,y1:phone?83:100,y2:finalHeight-(phone?20:29),stroke:tint('faint'),'stroke-width':1.8});
    function heading(x,word,cls){
-     const q=text(endmap,'Your ',x,phone?60:83,phone?40:60,'caption '+cls);
-     make(q,'tspan',{}).textContent=word+'.';
+     const q=text(endmap,'Your ',x,phone?106:128,phone?29:36,'caption '+cls);
+     make(q,'tspan',{}).textContent=word;
      return q;
    }
    const business=heading(w*.25,'business','business'),digital=heading(w*.75,'digital twin','digital');
@@ -1821,7 +1828,7 @@ function createMethodMap(root,onTrace){
      const rec={name,m,n,boss,cx,cy,copy,points,targets,lag};
      records.push(rec);byName[name]=rec;
    }
-   layout.comparison={records,scale,dx,dy,finalHeight,business,digital,rule,replica,dirty:true};
+   layout.comparison={records,scale,dx,dy,finalHeight,headline,business,digital,rule,replica,dirty:true};
    setupRoutes(w,h,phone,records,byName);
    setupPlan(w,h,phone,byName);
    measureLabels();selectPair();
@@ -1993,6 +2000,7 @@ function createMethodMap(root,onTrace){
    move(original,tx-w*.55*depart,ty,scale);
    alpha(original,1-depart);
    alpha(endmap,ramp(s,.7,1.35));
+   alpha(c.headline,1-ramp(grow,0,.45));
    move(c.business,-w*.55*depart,0);
    alpha(c.business,ramp(s,1.03,1.55)*(1-depart));
    alpha(c.rule,ramp(s,1.75,2.48)*(1-depart));
@@ -2020,15 +2028,11 @@ function createMethodMap(root,onTrace){
    const dy=phone?105:73,finalH=phone?1112:775,top=phone?218:237,rh=phone?282:166;
    const margin=phone?23:54;
    const p=layout.plan={dy,finalH,top,rh,items:[],actors:new Map()};
-   const title=(parent,x,y,lead,em,size)=>{
-     const e=text(parent,lead,x,y,size,'caption');
-     make(e,'tspan',{}).textContent=em;return e;
-   };
    const rule=(parent,y)=>make(parent,'line',{x1:margin,x2:w-margin,y1:y,y2:y,stroke:tint('rule'),'stroke-width':1.8});
    const box=(parent,x,y,width,height,fill)=>make(parent,'rect',{x,y,width,height,fill:tint(fill)});
    const wordSize=phone?27:Math.max(23.5,11*w/layout.width);
    const wash=box(findings,0,0,w,h+dy,'twin-paper');p.wash=wash;
-   p.head=title(findings,w/2,phone?65:82,'Where we can ','save time.',phone?52:73);
+   stageTitle(findings,phone?65:82,'We uncover opportunities to ','improve.',phone?40:73);
    p.headNotes=group(findings);
    const subtitles=[...cases,{issue:'We found three places where staff enter the same data twice.',mobile:['We found three places where staff','enter the same data twice.']}];
    p.notes=subtitles.map(c=>{
@@ -2054,9 +2058,9 @@ function createMethodMap(root,onTrace){
    }
    const planTitle=group(report);
    if(phone){
-     text(planTitle,'Your AI Transformation',w/2,71,54,'caption');
-     title(planTitle,w/2,131,'','Plan.',59);
-   }else title(planTitle,w/2,92,'Your AI Transformation ','Plan.',77);
+     text(planTitle,'We prioritise what’s',w/2,71,54,'caption');
+     stageTitle(planTitle,131,'worth ','doing.',59);
+   }else stageTitle(planTitle,92,'We prioritise what’s worth ','doing.',77);
    const noteY=phone?185:146;
    p.before=text(report,'Illustrative figures',w/2,noteY,wordSize+2,'column');
    p.after=text(report,'Illustrative figures  ·  Shortest payback first',w/2,noteY,wordSize+2,'column');
